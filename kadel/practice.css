@@ -16,10 +16,10 @@ footer button{padding:0;color:var(--blue);background:none}
 .hero,.summary{position:relative;border-radius:26px;background-color:var(--blue);background-image:linear-gradient(90deg,#154edc 39%,transparent),linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:auto,30px 30px,30px 30px;color:white;padding:36px 5%;overflow:hidden}
 .art{width:34%;flex:none;animation:lift .6s ease-out}
 @keyframes lift{from{transform:translateY(20%) rotate(8deg);opacity:0}}
-strong{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--blue)}
-.hero strong,.summary strong{color:#befce5}
+strong{display:block;font-size:14px;color:var(--blue)}
+.summary strong{color:#befce5}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(44px,5vw,74px);line-height:1.01;letter-spacing:-.06em;margin:13px 0 16px}
+h1{font-size:clamp(44px,5vw,74px);line-height:1.01;letter-spacing:-.06em;margin:0 0 16px}
 em{color:#ffdf72;font-family:Georgia,serif;font-weight:400}
 p{color:var(--grey);margin:10px 0}
 .hero p{color:white;max-width:49ch;font-size:17px;margin:0}
@@ -33,7 +33,7 @@ small{margin-left:auto;font-size:13px;background:#e3edff;color:#1042ad;border-ra
 .Sample{background:#ece6ff;color:#53259e}
 .Original{background:#cef6e6;color:#125d4c}
 i{font-style:normal;border-radius:50%;width:37px;height:37px;display:grid;place-items:center;background:var(--ice);flex:none;font-size:19px}
-.row:hover i,.filled,.answers [aria-pressed=true] i{background:var(--blue);color:white}
+.filled,.answers [aria-pressed=true] i{background:var(--blue);color:white}
 .note{font-size:14px;max-width:90ch}
 .crumb{margin:0 0 20px;color:var(--grey);font-size:15px}
 .launch{margin:36px auto}
@@ -73,7 +73,7 @@ summary{cursor:pointer;color:var(--blue);margin-bottom:12px}
 header{height:73px}header img{width:100px}
 .hero{padding:26px 21px;border-radius:20px}
 .hero div{position:relative;z-index:1}
-.hero strong{max-width:65%;font-size:10px}
+
 h1{font-size:clamp(36px,9vw,48px);max-width:71%;overflow-wrap:anywhere}
 em{display:block}
 .art{position:absolute;top:22px;right:-6%;width:44%;transform:rotate(-6deg)}

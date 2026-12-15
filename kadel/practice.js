@@ -1351,9 +1351,9 @@ const answered=t=>t.picks.filter(x=>x!==null).length
 function library(){
  const group=(title,keys)=>`<section class="group"><h2>${title}</h2>${keys.map(key=>{
   const e=bank[key], t=cache[key]
-  return `<a class="row" href="?exam=${key}"><span><b>${e.name}</b><span>${e.subject}</span></span><small class="${kind(key).split(' ')[0]}">${t?t.done?'Score '+score(t)+'/'+t.items.length:'Resume '+answered(t)+'/'+t.items.length:kind(key)}</small><i>→</i></a>`
+  return `<a class="row" href="?exam=${key}"><span><b>${e.name}</b><span>${e.subject}</span></span><small class="${kind(key).split(' ')[0]}">${t?t.done?'Score '+score(t)+'/'+t.items.length:'Resume '+answered(t)+'/'+t.items.length:kind(key)}</small></a>`
  }).join('')}</section>`
- display(`<section class="hero"><div><strong>Exam prep &nbsp; / &nbsp; Free practice</strong><h1>Past questions <em>&amp; practice.</em></h1><p>Choose an exam. Try 5 or 10 questions, get your score and see how to solve each one. No sign-up needed.</p></div>${art}</section>
+ display(`<section class="hero"><div><h1>Past questions <em>&amp; practice.</em></h1><p>Choose an exam. Try 5 or 10 questions, get your score and see how to solve each one. No sign-up needed.</p></div>${art}</section>
  <div class="groups">${group('Nigerian exams',ids.slice(0,5))}${group('International exams',ids.slice(5))}</div>
  <p class="note">Each set starts with adapted past questions, sample questions or original reading tasks as labelled. Longer sets include extra Kadel exercises. Open an exam to see its source.</p>`)
 }
@@ -1361,16 +1361,16 @@ function source(ref){
  let url=exam.url
  if(ref && id==='waec')url=`https://www.waeconline.org.ng/e-learning/Mathematics/maths240mq${parseInt(ref)}.html`
  if(ref && id==='gce')url=`https://waeconline.org.ng/e-Learning/Mathematics/maths240jq${parseInt(ref)}.html`
- return `<a class="source" href="${url}" target="_blank" rel="noopener noreferrer">${exam.source}${ref?' · Q'+ref:''} →</a>`
+ return `<a class="source" href="${url}" target="_blank" rel="noopener noreferrer">${exam.source}${ref?' · Q'+ref:''}</a>`
 }
-const back=()=>`<div class="crumb"><a href="practice.html">← All exams</a> / ${exam.name}</div>`
+const back=()=>`<div class="crumb"><a href="practice.html">All exams</a> / ${exam.name}</div>`
 function intro(){
  const count=exam.questions.filter(q=>q.ref).length
  const details=count?`The first ${count} questions are adapted from ${isPast(id)?'past exam questions':'official samples'}. The remaining ${10-count} are original Kadel exercises.`:'All 10 questions and passages are Kadel originals based on the reading task formats in the linked sample test.'
- display(`${back()}<section class="hero"><div><strong>${exam.subject}</strong><h1>${exam.name} <em>practice</em></h1><p>${details}</p></div>${art}</section>
+ display(`${back()}<section class="hero"><div><h1>${exam.name} <em>practice</em></h1><p>${exam.subject} · ${details}</p></div>${art}</section>
  <section class="launch"><h2>Choose your set</h2><p>Take your time. Each correct answer earns one mark. Skipped answers earn zero.</p>
- <div class="buttons"><button data-start="5">5 questions →</button><button data-start="10" class="light">All 10 questions →</button></div>
- <p>Free source material</p>${source()}${id==='sat'?' · <a class="source" href="https://satsuite.collegeboard.org/practice/student-question-bank" target="_blank" rel="noopener">Student Question Bank →</a>':''}</section>`)
+ <div class="buttons"><button data-start="5">5 questions</button><button data-start="10" class="light">All 10 questions</button></div>
+ <p>Free source material</p>${source()}${id==='sat'?' · <a class="source" href="https://satsuite.collegeboard.org/practice/student-question-bank" target="_blank" rel="noopener">Student Question Bank</a>':''}</section>`)
 }
 function shuffle(a){
  for(let j=a.length-1;j>0;j--){
@@ -1391,7 +1391,7 @@ function question(){
  ${reading(i)}<strong>Question ${pos+1} of ${n} &nbsp; / &nbsp; ${q.ref?'Adapted '+kind(id).toLowerCase():'Kadel original'}</strong>
  <h2>${q.prompt}</h2>
  <div class="answers">${orders[pos].map((a,j)=>`<button data-option="${a}"><i>${'ABCD'[j]}</i>${q.answers[a]}</button>`).join('')}</div>
- <div class="line controls"><button class="light" data-go="${pos-1}" ${pos?'':'disabled'}>Previous</button>${pos===n-1?'<button data-finish>See score →</button>':`<button data-go="${pos+1}">Next →</button>`}</div>
+ <div class="line controls"><button class="light" data-go="${pos-1}" ${pos?'':'disabled'}>Previous</button>${pos===n-1?'<button data-finish>See score</button>':`<button data-go="${pos+1}">Next</button>`}</div>
  <div id="confirm" role="alert"></div></section>`)
  update()
 }
@@ -1417,7 +1417,7 @@ function results(){
   ${a!==0?`<p>Your answer &nbsp; ${a===null?'Skipped':q.answers[a]}</p>`:''}
   <b>Correct answer &nbsp; ${q.answers[0]}</b><p>${q.solution}</p>
   ${q.ref?'Adapted from '+source(q.ref):'Kadel original'}</article>`
- }).join('')}<a href="./#exam-${['waec','jamb','neco','gce','igcse','sat','ielts','toefl','gre','gmat','common'].indexOf(id)}">Plan my ${exam.name} revision →</a></section>`)
+ }).join('')}<a href="./#exam-${['waec','jamb','neco','gce','igcse','sat','ielts','toefl','gre','gmat','common'].indexOf(id)}">Plan my ${exam.name} revision</a></section>`)
 }
 main.onclick=e=>{
  const button=e.target.closest('button')

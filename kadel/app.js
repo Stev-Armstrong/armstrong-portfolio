@@ -273,47 +273,62 @@ const awards=[
  }
 ]
 const groups=['All results','JAMB 2026','WAEC 2025','JAMB 2025','JAMB 2024']
-const trophy=`<svg aria-hidden="true" class="cup" viewBox="0 0 92 84" fill="none" stroke="#102657" stroke-linejoin="round" stroke-width="3"><path d="M24 15H6Q6 44 34 43M67 15H86Q84 44 58 43" stroke-width="5"/><path fill="#ffca32" d="M20 7H72Q72 48 51 52L53 65H62V74H30V65H39L41 52Q20 48 20 7Z"/><path d="M46 17 50 25 59 26 52 33 54 41 46 37 38 41 40 33 33 26 42 25Z" fill="white" stroke-width="2"/></svg>`
-const featureResults=`<section class="honours" id="achievers"><div class="wrap"><div><small>Student achievements</small><h2>Meet our <em>achievers.</em></h2><p>Celebrate the work behind our students’ JAMB and WAEC results, from 2024 to 2026.</p><a href="#results" class="btn">View all 23 results ${arrow}</a></div><div class="spotlight reveal">${trophy}<div id="featured"></div><div class="resultTools"><button data-shift="-1" aria-label="Previous featured result">${arrow}</button><span id="position" aria-live="polite"></span><button data-shift="1" aria-label="Next featured result">${arrow}</button></div></div></div></section>`
-const archive=`<section class="wrap section archiveHead"><small>Student achievements</small><h1>Our <em>results gallery.</em></h1><p>Explore individual results published by Kadel. Select a poster to see the full subject breakdown.</p><div class="filters">${groups.map((s,i)=>`<button data-cohort="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div><div id="resultGrid"></div><p class="credit">Posters from <a href="https://kadeltutors.com/" target="_blank" rel="noopener noreferrer">Kadel’s achievement gallery</a>. For current enquiries, use <a href="https://wa.me/2348104525055">WhatsApp +234 810 452 5055</a>.</p></section>`
+
+const names='Tiwa Naza Joshua Daniella Israel Oluwamotiwa Daniel Mesoma David Ezekiel Gbemisola Caleb Ezekiel Daniel Elohor Joy Mosope Gbemisola Luther David Mesoma Tiffany Chloe'.split(' ')
+const windows=[
+ [125,101,184],[124,96,188],[121,96,192],[127,101,183],[128,101,182],
+ [65,240,226],[65,244,226],[60,251,228],[59,251,226],[66,245,224],[57,251,232],
+ [115,276,245],[115,275,218],[111,283,224],[142,274,188],[98,316,263],[125,349,237],[97,348,267],[151,336,184],[95,299,267],[101,274,255],
+ [70,213,240],[70,213,240]]
+awards.forEach((a,i)=>{a.first=names[i];a.crop=windows[i]})
+const featured=[0,3,11,21,1,15,4,12,2]
+ .map(i=>awards[i])
+const accent=`<svg class="rays" viewBox="0 0 52 50" aria-hidden="true"><path d="M7 28 15 5M20 34 39 13M28 45 49 39" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`
+const featureResults=`<section class="honours" id="achievers"><div class="wrap"><div class="alumni"><small>Student achievements</small><h2>Meet our <em>achievers.${accent}</em></h2><a href="#results" class="link">Explore all 23 results ${arrow}</a></div><div class="spotlight reveal"><button data-shift="-1" aria-label="Previous featured results">${arrow}</button><div id="featured" aria-live="polite"></div><button data-shift="1" aria-label="Next featured results">${arrow}</button></div></div></section>`
+const archive=`<section class="wrap archiveHead"><div class="archiveTitle"><div><small>Kadel Educational Consult</small><h1>Student <em>achievements${accent}</em></h1></div><span id="numResults" aria-live="polite"></span></div><div class="switchbar"><select id="cohortMobile" aria-label="Filter by exam and year">${groups.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select><div class="cohorts">${groups.map((s,i)=>`<button data-cohort="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div><div class="viewChoice"><button data-layout="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg></button><button data-layout="rows" aria-label="List view" title="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2.5"/></svg></button></div></div><div id="resultGrid"></div><p class="credit">Original posters from <a href="https://kadeltutors.com/" target="_blank" rel="noopener noreferrer">Kadel’s achievement gallery</a>. For enquiries, use <a href="https://wa.me/2348104525055">WhatsApp +234 810 452 5055</a>.</p></section>`
 let showing=awards,featureNumber=0,lightList=[],lightPosition=0
-const featured=awards.slice(0,5)
 function awardImage(a,full=false){
- return `<img src="${a.url}" alt="${a.group} · ${a.label}" referrerpolicy="no-referrer" loading="${full?'eager':'lazy'}">`
+ return `<img src="${a.url}" alt="${full?a.first+' · '+a.group+' · '+a.label:''}" referrerpolicy="no-referrer" loading="${full?'eager':'lazy'}">`
 }
-function card(a,i){
- return `<button class="poster" data-poster="${i}" aria-label="Enlarge ${a.group} result, ${a.label}"><span class="photoArea">${awardImage(a)}</span><span class="caption"><span>${a.group}</span><b>${a.label}</b>${arrow}</span></button>`
+function card(a,i,homeCard=false){
+ const [x,y,w]=a.crop
+ const waec=a.group.startsWith('WAEC')
+ const grade=waec?`<strong>A1</strong> <span>${a.label.slice(6)}</span>`:`<strong>${a.label.split(' ')[0]}</strong><span> / 400</span>`
+ const portrait=`<span class="photoArea" style="--zoom:${76800/w}%;--left:${-100*x/w}%;--top:${-100*y/w}%"><span>${a.first[0]}</span>${awardImage(a)}</span>`
+ return `<button class="${homeCard?'snapshot':'poster'}" data-poster="${i}" aria-label="Open ${a.first} · ${a.group} · ${a.label}" data-year="${a.group}">${portrait}<span class="who"><b>${a.first}</b><span>${a.group}</span></span><span class="mark">${grade}</span>${homeCard?'':arrow}</button>`
 }
 function spotlight(i){
  featureNumber=(i+featured.length)%featured.length
- $('#featured').innerHTML=card(featured[featureNumber],featureNumber)
- $('#position').textContent=(featureNumber+1)+' / '+featured.length
+ $('#featured').innerHTML=[0,1,2].map(n=>{const j=(featureNumber+n)%featured.length;return card(featured[j],j,true)}).join('')
 }
 function drawGrid(i){
+ $('#cohortMobile').value=String(i)
+ $('#cohortMobile').onchange=e=>drawGrid(+e.target.value)
  showing=i?awards.filter(a=>a.group===groups[i]):awards
  all('[data-cohort]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cohort===i))
- $('#resultGrid').innerHTML=groups.slice(1).map(g=>{
- const list=showing.filter(a=>a.group===g)
- return list.length?`<section data-year="${g}"><h2>${g} <span>${list.length} results</span></h2><div class="posters">${list.map(a=>card(a,showing.indexOf(a))).join('')}</div></section>`:''
- }).join('')
+ $('#numResults').textContent=showing.length+' results'
+ $('#resultGrid').innerHTML=showing.map((a,i)=>card(a,i)).join('')
 }
+
 function openPoster(i){
  lightPosition=(i+lightList.length)%lightList.length
  const a=lightList[lightPosition]
  modal.classList.add('viewer')
- content.innerHTML=`<h2 id="title" aria-live="polite">${a.group} · ${a.label}</h2><a class="enlarged" href="${a.url}" target="_blank" rel="noopener noreferrer">${awardImage(a,true)}</a><div class="resultTools"><button data-turn="-1" aria-label="Previous result">${arrow}</button><span>${lightPosition+1} / ${lightList.length}</span><button data-turn="1" aria-label="Next result">${arrow}</button></div><a class="link" href="${a.url}" target="_blank" rel="noopener noreferrer">Open original poster ${arrow}</a>`
+ content.innerHTML=`<h2 id="title" aria-live="polite">${a.first} · ${a.group} · ${a.label}</h2><a class="enlarged" href="${a.url}" target="_blank" rel="noopener noreferrer">${awardImage(a,true)}</a><div class="resultTools"><button data-turn="-1" aria-label="Previous result">${arrow}</button><span>${lightPosition+1} / ${lightList.length}</span><button data-turn="1" aria-label="Next result">${arrow}</button></div><a class="link" href="${a.url}" target="_blank" rel="noopener noreferrer">Open original poster ${arrow}</a>`
  if(!modal.hasAttribute('open'))modal.showModal()
  modal.scrollTop=0
 }
 document.addEventListener('error',e=>{
  const img=e.target
- if(img.tagName==='IMG'&&img.closest('.photoArea,.enlarged'))img.replaceWith(document.createTextNode('Poster unavailable. Try the original link.'))
+ if(img.tagName==='IMG'&&img.closest('.photoArea')){img.remove();return}
+ if(img.tagName==='IMG'&&img.closest('.enlarged'))img.replaceWith(document.createTextNode('Poster unavailable. Try the original link.'))
 },true)
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  const d=b.dataset
- if('shift'in d)spotlight(featureNumber+Number(d.shift))
+ if('shift'in d)spotlight(featureNumber+3*Number(d.shift))
+ if('layout'in d){$('#resultGrid').classList.toggle('rows',d.layout==='rows');all('[data-layout]').forEach(el=>el.setAttribute('aria-pressed',el===b))}
  if('cohort'in d)drawGrid(+d.cohort)
  if('poster'in d){lightList=$('#featured')?featured:showing;openPoster(+d.poster)}
  if('turn'in d){openPoster(lightPosition+Number(d.turn));$('[data-turn="'+d.turn+'"]').focus({preventScroll:true})}
@@ -334,7 +349,7 @@ document.addEventListener('touchend',e=>{
  touchX=null
  if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.5)return
  const dir=dx>0?1:-1
- if(modal.hasAttribute('open'))openPoster(lightPosition+dir);else if($('#featured'))spotlight(featureNumber+dir)
+ if(modal.hasAttribute('open'))openPoster(lightPosition+dir);else if($('#featured'))spotlight(featureNumber+3*dir)
 },{passive:true})
 modal.addEventListener('close',()=>{if(!modal.hasAttribute('open')){modal.classList.remove('viewer');content.innerHTML=''}})
 if(typeof modal.showModal!=='function'||typeof modal.close!=='function'){

@@ -119,26 +119,54 @@ const prep=`<section class="prep"><div class="wrap"><div><small>Exam preparation
 const process=`<section id="process" class="wrap section journey"><div class="pin"><small>How it works</small><h2>Learning at <em>their pace.</em></h2>${photo('home','A tutor helping a pupil')}</div><div class="steps">${steps.map(([s,d],i)=>`<article><b>0${i+1}</b><h3>${s}</h3><p>${d}</p></article>`).join('')}${find('Get started')}</div></section>`
 const questions=`<section id="questions" class="wrap section split faq"><div><small>Common questions</small><h2>Parents often ask</h2>${chat('Ask on WhatsApp','Hello Kadel, I have a question about lessons.')}</div><div>${accordion(faq)}</div></section>`
 const end=`<section class="end"><div class="wrap">${ball}<div><h2>Tell us what you’d like to learn.</h2><p>Choose as many subjects as you need in one request.</p></div>${find()}</div></section>`
-const intro=(name,title,p,button,img,alt)=>`<section class="banner"><div class="wrap"><div><small>${name}</small><h1>${title}</h1><p>${p}</p>${button}</div><figure>${photo(img,alt)}${ball}</figure></div></section>`
 const lab=`<section class="wrap section split playground"><div><small>Try a mini lesson</small><h2>Can you turn a square into a circle?</h2><p>Drag the slider. This line of CSS controls the corners of the shape. At 50%, each corner reaches the middle of its side.</p>${link('tech','Discover tech skills')}</div><div class="lab"><div class="labtop"><i></i><i></i><i></i> <span>style.css</span></div><div class="experiment"><div id="sample">K</div></div><label>border-radius: <output>12%</output><input aria-label="Corner radius" type="range" min="0" max="50" value="12"></label></div></section>`
 const courses=`<section class="wrap section"><small>Project ideas</small><h2>What will you make first?</h2><div id="showcase"></div></section>`
 
 
-const lessonCards=`<section class="wrap section"><small>Tutoring options</small><h2>A lesson that fits your week.</h2><div class="options">${[['At home','A tutor comes to your home in Lagos. Tell us your area and when school finishes.'],['Online','Meet live from home, including outside Nigeria. Tell us your time zone.'],['Tutorial centre','Ask about places at the centre and the timetable for your subject.']].map(([m,p],i)=>`<article><small>0${i+1}</small><h3>${m}</h3><p>${p}</p>${find('Choose '+m.toLowerCase(),m)}</article>`).join('')}</div></section>`
-const library=`<section id="guides" class="wrap section"><small>For parents and learners</small><h2>Take ten minutes today.</h2><div class="options reading">${guides.map(([s],i)=>`<article><small>${['MATHS','REVISION','STUDY HABITS'][i]}</small><strong aria-hidden="true">${['¾','7d','Aa'][i]}</strong><h3>${s}</h3><button data-guide="${i}">Read guide ${arrow}</button></article>`).join('')}</div></section>`
+
+const ink={
+ book:'M5 14Q17 8 32 18Q47 8 59 14V51Q46 46 32 55Q17 46 5 51ZM32 18V55M12 23L24 26M12 32L24 35M40 26L52 22M40 35L52 31',
+ code:'M18 16L3 32L18 48M46 16L61 32L46 48M39 7L25 57',
+ clock:'M32 13a22 22 0 1 0 .1 0M25 5H39M32 5V13M49 19L55 13M32 22V35L42 40',
+ heart:'M32 55C25 48 5 34 5 21C5 5 24 3 32 18C40 3 59 5 59 21C59 34 39 48 32 55ZM13 21Q13 15 18 15',
+ pencil:'M7 56L10 41L45 6Q48 3 51 6L58 13Q60 16 57 19L23 53ZM10 41L23 53M39 12L51 24M17 47L45 18M33 57H60',
+ talk:'M7 10H57V46H32L15 58V46H7ZM17 22H46M17 32H37',
+ bulb:'M22 43C21 34 12 33 12 23A20 20 0 0 1 52 23C52 33 43 34 42 43ZM22 50H42M27 57H37M32 43V30L24 23M32 30L40 23',
+ home:'M4 29L32 5L60 29M11 24V56H53V24M25 56V36H39V56',
+ screen:'M10 44V10H54V44M4 44H60L54 54H10ZM27 21L39 27L27 33Z',
+ school:'M5 21L32 6L59 21ZM12 29V47M25 29V47M39 29V47M52 29V47M7 48H57M3 56H61',
+ check:'M8 34L24 50L57 12', lock:'M11 26H53V57H11ZM20 26V17A12 12 0 1 1 44 17V26M32 38V46'}
+const sketch=id=>`<svg viewBox="0 0 64 64" class="pen" aria-hidden="true"><path d="${ink[id]}" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></svg>`
+const stamp=(id,text)=>`<aside aria-hidden="true" class="stamp">${sketch(id)}${text}</aside>`
+const hero=(name,title,p,button,img,alt,icon,caption)=>`<section class="banner"><div class="wrap"><div><small>${name}</small><h1>${title}</h1><p>${p}</p>${button}</div><figure>${photo(img,alt)}${ball}${stamp(icon,caption)}<svg class="flourish" viewBox="0 0 120 100" aria-hidden="true"><path d="M5 55 29 7M33 70 89 23M50 91 111 74" stroke="currentColor" stroke-linecap="round" stroke-width="9" pathLength="1" fill="none"/></svg></figure></div></section>`
+const gotoSection=(id,title)=>`<button data-jump="${id}">${title} ${arrow}</button>`
+const lessons=`<section class="wash"><div class="wrap section"><small>Lesson formats</small><h2>A lesson that fits your week.</h2><div class="options formats">${[['At home','A tutor comes to your home in Lagos. Tell us your neighbourhood and when school finishes.','home'],['Online','Work through examples live with a tutor. Share your time zone if you’re joining from abroad.','screen'],['Tutorial centre','Ask about the location, timetable and available places for your subject before you travel.','school']].map(([m,p,icon])=>`<article>${sketch(icon)}<h3>${m}</h3><p>${p}</p>${find('Choose '+m.toLowerCase(),m)}</article>`).join('')}</div></div></section>`
+const dark=(label,title,inside)=>`<section class="night"><div class="wrap section split"><div><small>${label}</small><h2>${title}</h2></div><div class="reveal">${inside}</div></div></section>`
+const photoStory=(id,alt,tag,title,content)=>`<section class="wrap section split feature"><div class="reveal">${photo(id,alt)}</div><div><small>${tag}</small><h2>${title}</h2>${content}</div></section>`
+const reportData=[
+ ['Mathematics','Fractions','Finds a common denominator without a prompt.','Choosing the right operation in a word problem.','Ask how much pizza is left if you eat ¼ and a friend eats ½.'],
+ ['English','Reading comprehension','Finds the main idea and summarises it in one sentence.','Using a quote from the passage to support an opinion.','Read a short story together. Ask which line gives a clue about how the character feels.'],
+ ['Python','Loops','Uses a loop to repeat an action a fixed number of times.','Knowing when a loop should stop.','Ask for a countdown from ten and a prediction of the last number printed.']]
+const reports=dark('Monthly feedback','What does progress look like?',`<div class="sheet"><small>Sample report</small><div id="report"></div></div>`)
+const guideList=`<section id="guides" class="wrap section"><small>Study guides</small><h2>One idea to try <em>today.</em></h2><div class="options reading">${guides.map(([s],i)=>`<article><small>${['Maths','Revision','Study habits'][i]}</small><strong aria-hidden="true">${['¾','7d','Aa'][i]}</strong><h3>${s}</h3><button data-guide="${i}">Read guide ${arrow}</button></article>`).join('')}</div><a class="link archiveLink" href="https://kadeltutors.com/tutors/">Explore Kadel’s blog archive ${arrow}</a></section>`
+const decks=[['Fractions','What is ¾ + ½?','1¼','Write ½ as ²⁄₄. Three quarters plus two quarters gives five quarters.'],['English','Which word is the adverb in “Ada closed the door quietly”?','Quietly','It tells us how Ada closed the door.'],['Physics','A bike covers 60 metres in 12 seconds. What is its average speed?','5 m/s','Divide the distance by the time. 60 ÷ 12 = 5.'],['Python','What does print(3 ** 2) display?','9','In Python, ** raises a number to a power. Three squared is nine.']]
+const flash=dark('Quick practice','Can you explain your answer?',`<div class="deck" id="flash" aria-live="polite"></div>`)
+const apply='<a class="btn" href="https://kadeltutors.com/become-a-tutor/">Open tutor application →</a>'
+const checks=`<section class="wrap section split onboarding"><div><small>Before you apply</small><h2>Put your teaching experience on paper.</h2><p>Use this checklist to prepare. You’ll submit your CV through the existing Kadel application form.</p>${apply}</div><div class="sheet reveal"><small>Application checklist</small><progress max="4" value="0"></progress>${['Update your CV with your qualifications.','List subjects, classes and curricula you teach.','Note your location and weekly availability.','Ask your referees before sharing their details.'].map(s=>`<label><input type="checkbox">${s}</label>`).join('')}<output aria-live="polite">0 of 4 ready</output></div></section>`
+const contactPanel=(partner=false)=>`<section id="message" class="wrap section split compose"><div><small>${partner?'Partnership enquiry':'Contact options'}</small><h2>${partner?'What do you have in mind?':'Choose how to reach us.'}</h2>${partner?'<p>Tell us about your school, event or resource, who it’s for and what you’d like Kadel to contribute.</p>':'<a href="tel:+2348104525055">+234 810 452 5055</a><a href="tel:+2348183496780">+234 818 349 6780</a>'}<a href="mailto:info@kadeltutors.com">info@kadeltutors.com</a></div><div class="composer"><label>Topic<select id="topic">${(partner?['School programme','Educational event','Learning resource','Other partnership']:['Private tutoring','Exam preparation','Tech lessons','Becoming a tutor','Existing lessons','Other enquiry']).map(t=>'<option>'+t+'</option>').join('')}</select></label><label>Your message<textarea maxlength="500" id="words" rows="4" placeholder="${partner?'Our school is planning…':'I would like to ask about…'}"></textarea></label><p>Leave out children’s private details. Review and send your draft in the app you choose.</p><div id="drafts" class="actions"></div></div></section>`
 const pages={
  home:home+explore+prep+process+lab+stories+questions,
- tutoring:intro('Private tutoring','From the classroom to <em>your living room.</em>','Explore the full subject list. Add languages, exams or tech skills to the same plan.',find('Choose subjects'),'online','A learner attending an online class')+'<div class="wrap section" id="picker"></div>'+lessonCards,
- tech:intro('Kadel tech skills','From first sketch to <em>working app.</em>','Try coding, digital design or robotics with a tutor. Pick one skill or combine several to build a project of your own.',find('Choose tech skills','Tech skills'),'design','Learner creating a digital illustration')+courses+lab.replace(link('tech','Discover tech skills'),find('Try HTML & CSS','HTML & CSS')),
- exams:intro('Exam preparation','Practise with <em>a purpose.</em>','Bring your most recent marked paper. Together we’ll identify which topics need another explanation and where timed practice will help.',find('Choose exams','Exams'),'exam','A student completing a written test')+'<section class="wrap section" id="examplan"></section>',
- resources:intro('Study guides','Small changes for <em>study time.</em>','Practical exercises you can try with your child before the next lesson.',link('guides','Browse the guides'),'guides','Notepad and geometry tools')+library+'<div class="wrap archive"><a class="link" href="https://kadeltutors.com/tutors/">Read the Kadel blog archive →</a></div>',
- about:intro('Our story','It started with <em>parents asking.</em>','In 2013, families kept asking Adeoluwa Omonijo and his team for help finding tutors. Today Kadel Educational Consult supports learners at home in Lagos and online.',link('contact','Talk to the team'),'about','An education consultation')+`<section class="wrap section split"><h2>What you’ll hear from us each month.</h2><div><p>We assess what your child can now do independently and what still takes a little help. A monthly email brings those observations together.</p><div class="note"><small>Illustrative report excerpt</small>“She now finds a common denominator on her own. Next we’ll practise recognising when to add fractions in a word problem.”</div></div></section>`,
- teach:intro('Become a tutor','Help someone say <em>“I get it.”</em>','We look for tutors who listen, explain difficult concepts in different ways and give families useful feedback. Have your CV ready before you apply.','<a class="btn" href="https://kadeltutors.com/become-a-tutor/">Open Kadel application →</a>','teach','A tutor explaining a lesson')+`<section class="wrap section split"><h2>Joining the team</h2><div>${accordion([['01　Application and interview','Submit your CV on Kadel’s existing application page. Be ready to discuss subjects, qualifications, teaching experience and availability.'],['02　Reference checks','We check references before matching tutors with families. Ask your referees before sharing their details.'],['03　Working with families','Agree on goals, assess understanding and send a monthly progress report.']])}</div></section>`,
- contact:`<section class="wrap section"><small>Contact Kadel</small><h1>Let’s talk about <em>learning.</em></h1><div class="options"><article><h3>WhatsApp</h3><p>+234 810 452 5055</p>${chat('Start a chat','Hello Kadel, I have a question about tutoring.')}</article><article><h3>Call us</h3><p>Speak to the team in Lagos.</p><a href="tel:+2348104525055">+234 810 452 5055</a><br><a href="tel:+2348183496780">+234 818 349 6780</a></article><article><h3>Email</h3><p>Share your tutoring needs.</p><a class="link" href="mailto:info@kadeltutors.com">info@kadeltutors.com →</a></article></div></section>`,
- business:`<section class="wrap section"><small>Business hub</small><h1>Work with <em>Kadel.</em></h1><p>Have a school programme, learning resource or event in mind? Tell us who it serves, what you’re planning and how our tutors could help.</p>${chat('Discuss a partnership','Hello Kadel, I’d like to discuss an education partnership.')}</section>`,
-
- privacy:`<article class="wrap section"><h1>Privacy on this preview</h1><p>This preview is hosted on GitHub Pages. The host may log requests. We don’t use advertising trackers or save your selections to a database. Your tutoring preferences stay on this page until you open WhatsApp or email, which passes the draft to that service. Send it there to contact Kadel.</p><p>Please leave out children’s names, home addresses and medical details. Tutor applications and archived articles open on Kadel’s existing site. Other sites have their own privacy practices.</p>${link('contact','Contact Kadel')}</article>`
+ tutoring:hero('Private tutoring','A tutor who <em>gets your child.</em>','From tricky fractions to a first line of code, choose the subjects your child needs and the setting that helps them focus.',gotoSection('picker','Build a shortlist'),'online','A learner attending an online class','book','One to one')+'<section class="wrap section" id="picker"></section>'+lessons+dark('A starting point','What should I bring to a consultation?','<p>A recently marked assignment is a good place to start. Circle one question your child found difficult and one they solved confidently. A tutor can learn a lot from the difference.</p>'+find('Plan a free consultation')),
+ tech:hero('Kadel tech skills','From first sketch to <em>working app.</em>','Try coding, digital design or robotics. Choose a project and see which tools you’ll learn to use.',gotoSection('skills','Explore projects'),'design','Learner creating a digital illustration','code','Create & build')+courses.replace('<section ','<section id="skills" ')+photoStory('makers','Learners working together on a prototype','Choosing a course','Where should I start?','<p>Choose what you’d like to make. We’ll suggest a starting point and a skill to explore next.</p><div id="match"></div>')+dark('Try a coding challenge','What will this Python code print?','<div id="codequiz"></div>'),
+ exams:hero('Exam preparation','Make every <em>study day</em> count.','Pick your exam, turn the time you have into a revision plan and take the topics you find hardest to a tutor.',gotoSection('examplan','Plan my revision'),'exam','A student completing a written test','clock','Exam prep')+'<section class="wrap section" id="examplan"></section>'+dark('A practice routine','What to do with a wrong answer.','<ol class="numbered"><li>Mark where you first went off track.</li><li>Close the solution and try again.</li><li>Tomorrow, solve a new question on the same topic.</li></ol>'+link('resources','Try the study guides')),
+ resources:hero('Resources','A little practice <em>goes a long way.</em>','Learn how to spot a maths mistake, organise a revision week or get more from an online lesson.',gotoSection('guides','Browse study guides'),'guides','Notepad and geometry tools','pencil','Study notes')+guideList+flash,
+ about:hero('Our story','It started with <em>parents asking.</em>','In 2013, families kept asking Adeoluwa Omonijo and his team for help finding tutors. Today Kadel Educational Consult supports learners at home in Lagos and online.',link('contact','Talk to the team'),'about','An education consultation','heart','Since 2013')+photoStory('family','Father and daughter working together','Our approach','Who will sit beside your child?','<p>Subject knowledge matters. So does how a tutor responds when a child says, “I still don’t understand.”</p><p>We interview tutors and check their qualifications and references. When we match a family, we also consider personality, learning style, location and schedule.</p>'+link('tutoring','Explore tutoring'))+reports,
+ teach:hero('Become a tutor','Help someone say <em>“I get it.”</em>','We look for tutors who listen closely, explain difficult ideas in different ways and give parents feedback they can use.',gotoSection('checklist','Prepare my application'),'teach','A tutor explaining a lesson','bulb','Teach with us')+checks.replace('<section ','<section id="checklist" ')+dark('Joining Kadel','What happens after I apply?','<ol class="numbered"><li><b>Interview</b> Discuss how you teach and the classes you know best.</li><li><b>References</b> Kadel checks references before introducing tutors to families.</li><li><b>Matching</b> The team considers subject, location, schedule and learning style.</li></ol>'+link('contact','Ask about teaching')),
+ contact:hero('Contact Kadel','Let’s talk about <em>learning.</em>','Have a question about subjects, fees or an existing lesson? Talk to our team on WhatsApp or draft a message below.',chat('Chat on WhatsApp','Hello Kadel, I have a question about lessons.'),'support','Education support specialist answering a call','talk','Talk to us')+contactPanel()+questions,
+ business:hero('Business hub','Let’s build something <em>for learners.</em>','Planning a school workshop, a revision programme or an educational event? Tell us how you’d like to work together.',gotoSection('message','Propose a partnership'),'partners','Two educators discussing workshop materials','bulb','Partnerships')+contactPanel(true),
+ privacy:`<section class="wrap section privacy"><div>${sketch('lock')}<small>Privacy on this preview</small><h1>Your information, <em>step by step.</em></h1></div><div>${[['On this site','GitHub Pages hosts this preview and may log page requests. We don’t use advertising trackers. Your form choices and notes stay in page memory until you refresh or close the page.'],['When you open a draft','Opening WhatsApp or email shares your draft with that service. Send it there to contact Kadel. Avoid including children’s names, diagnoses or exact addresses.'],['When you apply to teach','The application and blog links open the existing Kadel website. Other sites and messaging services have their own privacy practices.']].map(([h,p])=>`<article><h3>${h}</h3><p>${p}</p></article>`).join('')}${link('contact','Contact Kadel')}</div></section>`
 }
+
 function closeMenu(){menu.setAttribute('aria-expanded','false');$('header').classList.remove('open')}
 menu.onclick=()=>{let open=$('header').classList.toggle('open');menu.setAttribute('aria-expanded',open)}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -149,14 +177,103 @@ let group='Primary',picked=new Set(),category='Primary'
 const modes=['At home','Online','Tutorial centre','Open to advice']
 const all=(q,root=document)=>Array.from(root.querySelectorAll(q))
 const chips=(list,attr,active)=>list.map((s,i)=>`<button type="button" data-${attr}="${i}" aria-pressed="${active(s)}">${s}</button>`).join('')
+
 function picker(g){
  category=g
- $('#picker').innerHTML=`<h2>Explore by subject</h2><div class="filters">${chips(cats,'cat',x=>x===g)}</div><div class="choices">${catalog[g].map(s=>`<button data-group="${g}" data-find="${s}">${s} +</button>`).join('')}</div>`
+ $('#picker').innerHTML=`<small>Subject finder</small><h2>Build your <em>shortlist.</em></h2><div class="builder"><div><div class="filters">${chips(cats,'cat',x=>x===g)}</div><div class="choices">${chips(catalog[g],'pick',x=>picked.has(x))}</div></div><aside><small>My lessons</small><div id="basket" aria-live="polite"></div><button id="continuePlan">Review choices ${arrow}</button></aside></div>`
+ syncBasket()
 }
+function syncBasket(){
+ if(!$('#basket'))return
+ all('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',picked.has(catalog[category][b.dataset.pick])))
+ $('#basket').innerHTML=picked.size?Array.from(picked).map(s=>`<button data-drop="${s}" aria-label="Remove ${s}">${s} ×</button>`).join(''):'<p>Pick subjects from any category. You can combine school, language and tech lessons.</p>'
+ $('#continuePlan').disabled=!picked.size
+}
+let weeks=4,subjectIndex=0
+const targets=['a theory question and a practical topic','Use of English and one subject you find difficult','a calculation or structured answer','a past paper from your chosen subject','a topic from your syllabus code','a short maths or reading and writing set','a writing task or a recorded speaking response','a listening or reading exercise','a quantitative or verbal reasoning set','a data interpretation or reasoning set']
+const drills=[
+ 'Alternate a written question with a practical task or diagram where relevant. Check whether each step is labelled clearly.',
+ 'Rotate Use of English with your other subjects. For each wrong answer, explain why the distractor looked convincing.',
+ 'Show every step of a calculation or structured answer. Check units, key terms and conclusions against the marking guide.',
+ 'Group past questions by topic and command word. Practise the difference between listing, describing and explaining.',
+ 'Choose a recurring command word in your syllabus. Compare your response with the mark scheme and rewrite it in your own words.',
+ 'Alternate maths and reading and writing practice. Sort each miss into a concept gap, a misread question or a timing slip.',
+ 'Record a speaking response and listen for pauses. Then outline a writing answer and check each paragraph supports the main point.',
+ 'Take notes from a short listening passage. Summarise the main idea aloud, then check which supporting details you missed.',
+ 'Alternate quantitative comparisons with text completion. State your reasoning before checking the choices.',
+ 'Use charts and tables to practise data interpretation. Write down which figures matter before doing any calculations.'
+]
 function examPlan(i){
+ subjectIndex=i
  let exam=catalog.Exams[i]
- $('#examplan').innerHTML=`<h2>Choose an exam</h2><div class="filters">${chips(catalog.Exams,'exam',s=>s===exam)}</div><div class="plan"><b>${exam}</b><div><p>${exams[exam]}</p>${find('Prepare for '+exam,exam)}</div></div>`
+ $('#examplan').innerHTML=`<small>Revision planner</small><h2>Choose your exam.</h2><div class="filters">${chips(catalog.Exams,'exam',s=>s===exam)}</div><div class="plan"><div><b>${exam}</b><p>${exams[exam]}</p><label>Time to prepare<select id="weeks">${[1,2,4,6,8,12].map(w=>`<option value="${w}" ${w===weeks?'selected':''}>${w} week${w>1?'s':''}</option>`).join('')}</select></label>${find('Prepare for '+exam,exam)}</div><article id="schedule" aria-live="polite"></article></div>`
+ schedule()
 }
+function schedule(){
+ const w=weeks,range=(a,b)=>a===b?'Week '+a:'Weeks '+a+'–'+b
+ const slots=w===1?['Day 1','Days 2–5','Days 6–7']:w===2?['Days 1–2','Days 3–10','Days 11–14']:['Week 1',range(2,w-1),'Week '+w]
+ $('#schedule').innerHTML=`<small>Suggested study plan</small>${[`Start with ${targets[subjectIndex]}. Mark where you lost time or needed help.`,drills[subjectIndex],'Complete a timed practice set. Revisit your error log and plan a lighter final evening.'].map((s,i)=>`<div><strong>${slots[i]}</strong><p>${s}</p></div>`).join('')}<button id="printPlan">Print or save plan ${arrow}</button>`
+ $('#weeks').onchange=e=>{weeks=+e.target.value;schedule()}
+ $('#printPlan').onclick=()=>window.print()
+}
+function match(i){
+ const options=['A website','An app','A game','A robot','A poster']
+ const [a,b]=[[1,2],[0,6],[3,2],[7,3],[5,0]][i]
+ const [first,next]=[a,b].map(j=>catalog['Tech skills'][j])
+ $('#match').innerHTML=`<div class="filters">${chips(options,'goal',x=>x===options[i])}</div><p>Start with <b>${first}</b>. Explore <b>${next}</b> next.</p><button data-find="${first}" data-group="Tech skills">Choose ${first} ${arrow}</button>`
+}
+function report(i){
+ const [subject,topic,skill,task,home]=reportData[i]
+ $('#report').innerHTML=`<div class="filters">${chips(reportData.map(r=>r[0]),'report',s=>s===subject)}</div><h3>${topic}</h3>${[skill,task,home].map((s,j)=>`<p><b>${['Now working independently','Next focus','Try at home'][j]}</b>${s}</p>`).join('')}`
+}
+function flashCard(i,answer=false){
+ const [topic,q,a,why]=decks[i]
+ $('#flash').innerHTML=`<small>${topic}　${i+1} / ${decks.length}</small><h3>${answer?a:q}</h3>${answer?'<p>'+why+'</p>':''}<div class="actions"><button data-flip="${i}" aria-pressed="${answer}">${answer?'Show question':'Check answer'}</button><button class="plain" data-next="${(i+1)%decks.length}">${i===decks.length-1?'Start again':'Next card'} ${arrow}</button></div>`
+}
+function compose(){
+ const msg='Hello Kadel, I’m getting in touch about '+$('#topic').value.toLowerCase()+'.\n'+$('#words').value.trim()
+ $('#drafts').innerHTML=chat('WhatsApp',msg)+`<a class="link" href="mailto:info@kadeltutors.com?subject=${encodeURIComponent($('#topic').value)}&body=${encodeURIComponent(msg)}">Use email ${arrow}</a>`
+}
+function initPages(){
+ if($('#flash'))flashCard(0)
+ if($('#report'))report(0)
+ if($('#match'))match(0)
+ if($('#codequiz'))$('#codequiz').innerHTML=`<pre><code>score = 2
+for round_no in range(3):
+    score += 2
+print(score)</code></pre><div class="filters">${chips(['4','6','8','10'],'answer',()=>false)}</div><div aria-live="polite" id="feedback">Pick an answer to check your reasoning.</div>`
+ if($('#words')){compose();$('#words').oninput=compose;$('#topic').onchange=compose}
+ if($('.onboarding'))$('.onboarding').onchange=()=>{
+ const n=all('.onboarding input:checked').length
+ $('progress').value=n
+ $('output').textContent=n===4?'Ready to apply. Your checklist is complete.':n+' of 4 ready'
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const d=b.dataset
+ if(d.jump)document.getElementById(d.jump).scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+ if('pick'in d){
+ const s=catalog[category][d.pick]
+ if(picked.has(s))picked.delete(s);else picked.add(s)
+ syncBasket()
+ }
+ if('drop'in d){picked.delete(d.drop);syncBasket()}
+ if(b.id==='continuePlan')start('',category)
+ if('goal'in d)match(+d.goal)
+ if('report'in d)report(+d.report)
+ if('flip'in d)flashCard(+d.flip,b.getAttribute('aria-pressed')!=='true')
+ if('next'in d)flashCard(+d.next)
+ if('answer'in d){
+ all('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+ $('#feedback').textContent=+d.answer===2?'Correct! Starting at 2, the loop adds 2 three times. The score goes from 2 to 4, 6 and finally 8.':'Try again. The score starts at 2, and range(3) runs the loop three times.'
+ }
+ for(let key of ['goal','report','next','flip','cat','exam','pick']){
+ if(key in d){const dest=key==='next'?'[data-flip]':'[data-'+key+'="'+d[key]+'"]';$(dest)?.focus({preventScroll:true})}
+ }
+})
+
 function start(s,g){
  closeMenu()
  group=g||(cats.includes(s)?s:cats.find(k=>catalog[k].includes(s)))||group
@@ -172,7 +289,7 @@ function selections(){
 }
 function step(n){
  const title=['What would you like to learn?','Plan your lessons','Review your request'][n-1]
- const text=['Hello Kadel, I’d like a free consultation.','Subjects and exams: '+[...picked].join(', '),'Learners: '+state.count+' · '+state.stage,'Curriculum: '+state.curriculum,'Format: '+state.mode+(state.area?' · '+state.area:''),'Schedule: '+state.days+' · '+state.duration,'Tutor preference: '+state.gender,state.start?'Start: '+state.start:'',state.notes,'Please confirm availability and fees.'].filter(Boolean).join('\n')
+ const text=['Hello Kadel, I’d like a free consultation.',...($('#weeks')&&picked.has(catalog.Exams[subjectIndex])?['Study plan: '+catalog.Exams[subjectIndex]+' · '+$('#weeks').selectedOptions[0].text]:[]),'Subjects and exams: '+[...picked].join(', '),'Learners: '+state.count+' · '+state.stage,'Curriculum: '+state.curriculum,'Format: '+state.mode+(state.area?' · '+state.area:''),'Schedule: '+state.days+' · '+state.duration,'Tutor preference: '+state.gender,state.start?'Start: '+state.start:'',state.notes,'Please confirm availability and fees.'].filter(Boolean).join('\n')
  content.innerHTML=`<small>Find a tutor　${n} / 3</small><h2 id="title" tabindex="-1">${title}</h2><form>
  ${n===1?`<p>Select multiple subjects across any of the groups below.</p><div class="filters">${chips(cats,'groupindex',s=>s===group)}</div><div id="items" class="choices"></div><div id="chosen" aria-live="polite"></div><div id="error" role="alert"></div>`:n===2?
  `<div class="fields">${select('stage','Learning stage',[...cats.slice(0,3),'Mixed levels','Other / Adult','Not sure'])}${select('count','Learners',['1','2','3','4','5+'])}${select('mode','Lesson format',modes)}${select('curriculum','Curriculum',['Nigerian','British','American','Other','Not sure'])}${select('days','Availability',['Weekdays','Weekends','Weekdays and weekends','Flexible'])}${select('duration','Lesson length',['2 hours','3 hours','4 hours','5+ hours','Flexible'])}${select('gender','Tutor preference',['No preference','Male','Female'])}<label>Preferred start<input type="date" name="start" value="${state.start}"></label></div><label>Area or time zone (optional)<input name="area" maxlength="50" value="${esc(state.area)}" placeholder="e.g. Ikeja or GMT+1"></label><label>Goals, days or other subjects (optional)<input name="notes" maxlength="200" value="${esc(state.notes)}" placeholder="e.g. Two afternoons a week, starting with fractions"></label><p>Leave out children’s names, diagnoses and exact addresses.</p>`:
@@ -226,13 +343,13 @@ function render(){
  main.dataset.page=key
  if($('#picker'))picker(k==='secondary'?cats[1]:cats[0])
  if($('#examplan'))examPlan(Math.max(0,examIndex))
- if($('#showcase'))showcase(0)
+ initPages();if($('#showcase'))showcase(0)
  if($('#quote'))showQuote()
  if($('#sample'))$('.lab input').oninput=e=>{$('#sample').style.borderRadius=$('output').textContent=e.target.value+'%'}
  all('.reveal,.options article,.projects button,.lab,.banner figure').forEach(e=>observer.observe(e))
  document.title=({home:'Private tutoring in Lagos and online',tech:'Tech skills',exams:'Exam prep',teach:'Become a tutor'})[key]||key.charAt(0).toUpperCase()+key.slice(1)
  document.title+=' | Kadel Educational Consult'
- all('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+key))
+ all('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  main.focus({preventScroll:true})
  const id=examIndex>=0?'examplan':['primary','secondary'].includes(k)?'picker':['guides','questions','process'].includes(k)?k:null
  if(id)document.getElementById(id).scrollIntoView();else scrollTo(0,0)
@@ -249,7 +366,7 @@ document.addEventListener('click',e=>{
  if('find'in d)start(d.find,d.group)
  if('skill'in d){showcase(+d.skill);$('[data-skill="'+d.skill+'"]').focus({preventScroll:true})}
  if('cat'in d)picker(cats[d.cat])
- if('exam'in d)examPlan(+d.exam)
+ if('exam'in d){examPlan(+d.exam);history.replaceState(null,'','#exam-'+d.exam)}
  if('groupindex'in d){
  group=cats[d.groupindex]
  all('[data-groupindex]').forEach(el=>el.setAttribute('aria-pressed',el===b))
@@ -266,7 +383,7 @@ document.addEventListener('click',e=>{
  if('guide'in d){const [s,...p]=guides[d.guide];content.innerHTML=`<small>Study guide</small><h2 id="title">${s}</h2>${p.map(t=>'<p>'+t+'</p>').join('')}`;modal.showModal();modal.scrollTop=0}
  if(b.matches('.launch'))fly()
 })
-$('.close').onclick=()=>modal.close()
+$('.close').onclick=()=>modal.close();modal.addEventListener('close',syncBasket)
 render()
 
 

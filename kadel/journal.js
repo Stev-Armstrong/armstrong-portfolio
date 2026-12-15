@@ -32,7 +32,7 @@ const journal = (() => {
     ['Give the teacher room to respond','Imagine a class studying the water cycle. After a short animation, the teacher asks everyone to sketch what happens to a puddle after the rain. The drawings reveal who understands evaporation and who needs a second explanation.','Teachers need time to practise using new tools, compare notes with colleagues and decide what to change in the next lesson. That support matters as much as the equipment itself.'],
     ['Build skills through small projects','A school garden can become a science lesson, a spreadsheet exercise and a writing assignment. One group records plant growth, another plots the numbers, and a third writes a short report on the findings. Each learner should be able to explain one decision the team made.'],
     ['A question for families','After the next online lesson, ask your child to show you something they can now do independently. That small demonstration gives you and the tutor something concrete to build on.']
-   ],action:['#projects','Explore tech projects']
+   ],action:['projects.html','Explore tech projects']
   }
  ]
  const art=[
@@ -78,7 +78,7 @@ const journal = (() => {
  ${works.map(w=>`<article class="studentWork" data-team="${w.people.length>1?2:1}"><div class="interactive">${w.image?`<img src="${w.image}" alt="${w.title} project preview" loading="lazy">`:demo(w.id)}</div><div class="projectInfo">
  <span class="byline">${w.type} · ${w.people.length>1?'Group':'Individual'}${w.sample?' example':''}</span><h2>${w.title}</h2><p>${w.story}</p><span class="usedTools">${w.tools}</span>
  <h3>${w.people.length>1?'Project team':'Project creator'}</h3><ul>${w.people.map(person=>`<li>${portrait(person)}<div><b>${person.name}</b><span>${person.role}</span></div></li>`).join('')}</ul></div></article>`).join('')}
- <a class="link" href="#tech">Back to tech skills</a></section>`
+ <a class="link" href="./?v=12#tech">Back to tech skills</a></section>`
  function mount(){
   const root=document.querySelector('.projectRoom')
   if(!root)return

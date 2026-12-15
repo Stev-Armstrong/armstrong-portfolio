@@ -116,7 +116,23 @@ const photo=(id,alt='')=>`<img src="${id}.webp" alt="${alt}" loading="lazy">`
 const ball=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4V96M4 50H96M18 18L82 82M18 82L82 18" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg>`
 const explore=`<section class="wrap section pathways"><h2>Where would you like to <em>start?</em></h2><div class="paths">
 ${[['primary','Primary school','Reading, number skills and Common Entrance practice.','primary'],['senior','Secondary school','From the first term of JSS 1 to the final exams in SS 3.','secondary'],['robot','Tech & design','Build a website, design an app or programme a robot.','tech']].map(([pic,title,p,url])=>`<a class="path reveal" href="#${url}"><div>${photo(pic)}</div><article><b>${title}</b><p>${p}</p></article></a>`).join('')}</div></section>`
-const prep=`<section class="prep"><div class="wrap"><div><h2>One exam.<br>One clear plan.</h2><p>Choose an exam to see what to practise first and how a tutor can help.</p><a href="#exams" class="btn">Explore exam prep</a></div><div class="papers reveal">${Object.keys(exams).map((e,i)=>`<a href="#exam-${i}">${e}</a>`).join('')}<a href="practice.html" class="freePaper">Free past questions</a></div></div></section>`
+// Small line drawings for the home page exam links.
+const paperMarks={
+ waec:'M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3z M12 7v14 M6 9h3m-3 4h3m6-4h3m-3 4h3',
+ jamb:'M3 4h18v13H3z M8 21h8m-4-4v4 M8 10l3 3 5-5',
+ neco:'M8 5H4v16h16V5h-4 M8 3h8v4H8z M8 11h8m-8 4h5',
+ gce:'M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20z M14 6l4 4M4 16l4 4M13 21h8',
+ igcse:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18',
+ sat:'M5 2.5h14v19H5z M8 6h8v3H8z M9 13h.2m5.6 0h.2M9 17h.2m5.6 0h.2',
+ ielts:'M3 14v-2a9 9 0 0 1 18 0v2 M3 13h4v7H5q-2 0-2-2z M21 13h-4v7h2q2 0 2-2z',
+ toefl:'M5 4h14q2 0 2 2v9q0 2-2 2h-8l-6 4v-4q-2 0-2-2V6q0-2 2-2z M7 10h.2m4.7 0h.2m4.7 0h.2',
+ gre:'M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v8',
+ gmat:'M3 20h18 M5 17v-6h3v6m3 0V4h3v13m3 0V8h3v9',
+ common:'M2 10l10-7 10 7 M5 9v12h14V9 M10 21v-6h4v6 M12 9v2m-1-1h2',
+ practice:'M4 3h12v4M4 3v16h4 M8 7h12v15H8z M11 14l2 2 4-4'
+}
+const paperMark=key=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${paperMarks[key]}"/></svg>`
+const prep=`<section class="prep"><div class="wrap"><div><h2>One exam.<br>One clear plan.</h2><p>Choose an exam to see what to practise first and how a tutor can help.</p><a href="#exams" class="btn">Explore exam prep</a></div><div class="papers reveal">${Object.keys(exams).map((e,i)=>`<a href="#exam-${i}"><span>${e}</span>${paperMark(examIds[i])}</a>`).join('')}<a href="practice.html" class="freePaper"><span>Free past questions</span>${paperMark("practice")}</a></div></div></section>`
 const process=`<section id="process" class="wrap section journey"><div class="pin"><h2>Learning at <em>their pace.</em></h2>${photo('home','A tutor helping a pupil')}</div><div class="steps">${steps.map(([s,d],i)=>`<article><b>0${i+1}</b><h3>${s}</h3><p>${d}</p></article>`).join('')}${find('Get started')}</div></section>`
 const questions=`<section id="questions" class="wrap section split faq"><div><h2>Parents often ask</h2>${chat('Ask on WhatsApp','Hello Kadel, I have a question about lessons.')}</div><div>${accordion(faq)}</div></section>`
 const end=`<section class="end"><div class="wrap">${ball}<div><h2>Tell us what you’d like to learn.</h2><p>Choose as many subjects as you need in one request.</p></div>${find()}</div></section>`
@@ -463,21 +479,174 @@ function syncBasket(){
  $('#continuePlan').disabled=!picked.size
 }
 let weeks=4,subjectIndex=0
-const targets=['a theory question and a practical topic','Use of English and one subject you find difficult','a calculation or structured answer','a past paper from your chosen subject','a topic from your syllabus code','a short maths or reading and writing set','a writing task or a recorded speaking response','a listening or reading exercise','a quantitative or verbal reasoning set','a data interpretation or reasoning set']
-const drills=[
- 'Alternate a written question with a practical task or diagram where relevant. Check whether each step is labelled clearly.',
- 'Rotate Use of English with your other subjects. For each wrong answer, explain why the distractor looked convincing.',
- 'Show every step of a calculation or structured answer. Check units, key terms and conclusions against the marking guide.',
- 'Group past questions by topic and command word. Practise the difference between listing, describing and explaining.',
- 'Choose a recurring command word in your syllabus. Compare your response with the mark scheme and rewrite it in your own words.',
- 'Alternate maths and reading and writing practice. Sort each miss into a concept gap, a misread question or a timing slip.',
- 'Record a speaking response and listen for pauses. Then outline a writing answer and check each paragraph supports the main point.',
- 'Take notes from a short listening passage. Summarise the main idea aloud, then check which supporting details you missed.',
- 'Alternate quantitative comparisons with text completion. State your reasoning before checking the choices.',
- 'Use charts and tables to practise data interpretation. Write down which figures matter before doing any calculations.'
-]
-targets.push('a maths problem and a verbal reasoning question')
-drills.push('Alternate number patterns and word problems with short passages. Explain each choice aloud before checking the answer.')
+// Each exam has a diagnostic, four skills, a timed exercise and a review task.
+const studyTasks={
+ waec:[
+ 'Try ten objective questions and one theory question from the same subject.',
+ 'Group wrong answers by topic. Write a one-line rule for the most common mistake.',
+ 'Underline the command words in three theory questions. Match the number of points you write to the marks available.',
+ 'Draw and label a diagram from memory or outline a worked example for a subject without diagrams.',
+ 'Write two full theory answers and use a marking guide to spot missing steps or evidence.',
+ 'Time an objective section and a theory answer separately. Record where you ran short of time.',
+ 'Rewrite the answer that lost the most marks. Check labels, units and key terms.'
+ ],
+ jamb:[
+ 'Try a short Use of English passage and five questions from each of your other three subjects.',
+ 'Answer comprehension questions and underline the phrase that supports each choice.',
+ 'Practise ten questions from your lowest-scoring subject. Explain each rejected option.',
+ 'Rotate through your other two subjects. Flag any question that slows you down and return to it at the end.',
+ 'Complete a mixed computer-based set. Practise moving between subjects and reviewing flagged questions.',
+ 'Run a timed four-subject practice test. Record your score and minutes used per subject.',
+ 'Revisit guessed answers, including the ones you got right. Explain each choice without looking at the options.'
+ ],
+ neco:[
+ 'Try eight objective questions and one structured question in your hardest subject.',
+ 'Write out the given information and the required answer for three problems. Include units where relevant.',
+ 'Turn two short answers into fully explained responses. Compare the steps with a marking guide.',
+ 'Practise a table, graph or labelled diagram from your subject. Check each heading and scale.',
+ 'Answer one multi-part question without notes. Mark each part separately and recover any missing steps.',
+ 'Complete a timed mix of objective and written questions. Keep the last five minutes for checking.',
+ 'Redo the weakest written answer from a blank page. Check the reasoning as well as the final answer.'
+ ],
+ gce:[
+ 'Choose a private-candidate paper for your subject. Try one question from each section.',
+ 'Sort six prompts by what they ask you to list, describe or explain. Outline the points required.',
+ 'Write a complete answer for the topic you usually avoid. Mark it against the examiner’s guidance.',
+ 'Compare two papers from different years. Answer one question on a recurring topic from each.',
+ 'Practise selecting optional questions. Plan your answers before writing and check the mark allocation.',
+ 'Sit a timed section from an unused paper, following its instructions on question choice.',
+ 'Mark the section and rewrite two incomplete responses using precise subject terms.'
+ ],
+ igcse:[
+ 'Match a paper to your syllabus code and component. Attempt one short and one extended question.',
+ 'Compare questions that ask you to state, explain or evaluate. Write a model opening for each.',
+ 'Work through a data or source question. Quote the relevant evidence before explaining its meaning.',
+ 'Complete a longer response. Mark each point using the mark scheme for that component.',
+ 'Try the same skill on a different paper variant. Compare where the marks were awarded.',
+ 'Complete a timed component using its printed instructions and permitted materials.',
+ 'Check the examiner’s report for common errors and correct two of your responses.'
+ ],
+ sat:[
+ 'Try five Math and five Reading and Writing questions. Note the time spent on each section.',
+ 'Solve a set of linear equations. Check each answer by substitution.',
+ 'Choose the strongest evidence for three reading answers. Explain why the closest distractor fails.',
+ 'Practise punctuation and transitions. Read each completed sentence aloud to check the logic.',
+ 'Work through a graph, a percentage change and a nonlinear equation. Check your calculator entries.',
+ 'Time one digital practice module. Flag uncertain choices and reserve time to revisit them.',
+ 'Redo the questions you guessed. Label each error as a reading, calculation or timing issue.'
+ ],
+ ielts:[
+ 'Read a short passage, outline a writing response and record a one-minute speaking sample.',
+ 'Try a listening extract once. Compare missed words with the transcript and check spelling.',
+ 'Practise True, False and Not Given questions. Mark the line that supports or contradicts each claim.',
+ 'Plan a Task 2 essay. Write two paragraphs, each with a clear example supporting your position.',
+ 'Record a two-minute talk from a cue card. Listen back for long pauses and repeated words.',
+ 'Complete a timed writing task for your test type. Check that you addressed every part of the prompt.',
+ 'Rewrite the least convincing paragraph and record a clearer answer to one speaking prompt.'
+ ],
+ toefl:[
+ 'Read a campus notice and listen to a short talk. Summarise each in two sentences.',
+ 'Read an academic paragraph. Identify the main claim and two supporting details.',
+ 'Take notes on a short lecture. Explain the speaker’s purpose before checking the transcript.',
+ 'Listen to short sentences and repeat them accurately. Compare your recording with the original.',
+ 'Write a short email responding to a campus request. Check that every requested detail is included.',
+ 'Try a timed reading and listening set. Record a short spoken response to a follow-up question.',
+ 'Replay the part you misunderstood. Correct your notes and record a more precise response.'
+ ],
+ gre:[
+ 'Try three quantitative comparisons and three text completions. Note which took longest.',
+ 'Test positive, negative and fractional values in quantitative comparisons when the conditions allow.',
+ 'Predict the missing word before reading the options in five text completions.',
+ 'Read two dense passages. Separate the author’s position from the evidence being discussed.',
+ 'Outline an issue essay with a counterexample. Write the introduction and one supporting paragraph.',
+ 'Time a quantitative and a verbal set separately. Track accuracy and unanswered questions.',
+ 'Solve two missed comparisons a second way and explain the clues behind two verbal answers.'
+ ],
+ gmat:[
+ 'Try two questions each from Quantitative Reasoning, Verbal Reasoning and Data Insights.',
+ 'Solve percentage and ratio problems without a calculator. Estimate the answer before working it out.',
+ 'Identify the conclusion and hidden assumption in three critical reasoning arguments.',
+ 'Read a table and a chart. Check units and denominators before comparing figures.',
+ 'Test each statement in a data sufficiency question independently before combining them.',
+ 'Time a set in each of the three sections. Note which questions cost the most minutes.',
+ 'Rework the slowest calculation and explain why an attractive wrong verbal answer fails.'
+ ],
+ common:[
+ 'With an adult, try five maths questions and read a short passage. Circle tricky words.',
+ 'Make up a shopping problem with naira amounts. Work out the change and check by adding back.',
+ 'Read a story aloud. Find the words that tell you who, where and why.',
+ 'Complete four number patterns and four word pairs. Say the rule for each one.',
+ 'Draw a clock face and solve two journey-time problems. Explain each step to an adult.',
+ 'Try a short mixed paper with a timer. Leave a little time to check names, numbers and answers.',
+ 'Show an adult how to solve the two questions you found hardest. Try a similar one on your own.'
+ ]
+}
+function buildPlan(key,w){
+ const [test,a,b,c,d,mock,correct]=studyTasks[key]
+ const daily=w<=2
+ const plans={
+  1:[
+   ['Find the gap',test+' Pick just one weak area for tomorrow.'],
+   ['Fix one mistake','Study one worked example from that area. Close your notes and repeat it unaided.'],
+   ['Practise the basics',a],
+   ['Check understanding',b],
+   ['Try a short test',mock],
+   ['Recover lost marks',correct],
+   ['Keep it light','Recall three things you learnt this week. Check your exam materials and finish early.']
+  ],
+  2:[
+   ['Set a starting score',test+' Mark your work and choose two priorities.'],
+   ['First priority',a+' Repeat the exercise the next day without notes.'],
+   ['Second priority',b+' Compare both attempts and write down one correction.'],
+   ['Change the format',c],
+   ['Mix the skills',d+' Finish with a question from your first session.'],
+   ['Rehearse under time',mock+' Mark the set the next day.'],
+   ['Make corrections',correct+' Leave the final evening free.']
+  ],
+  4:[
+   ['Find your starting point',test+' Choose one topic to revisit this week. '+a],
+   ['Build accuracy',b+' Try a fresh example two days later.'],
+   ['Apply what you know',c+' Then try a short set with a timer.'],
+   ['Rehearse and review',mock+' '+correct]
+  ],
+  6:[
+   ['Map your weak areas',test+' Rank three topics by marks lost.'],
+   ['Work without a timer',a+' Explain the method to someone else.'],
+   ['Check your recall',b+' Retest last week’s topic without notes.'],
+   ['Combine skills',c+' Add one question from each earlier week.'],
+   ['Practise at exam pace',d+' Record how long each task takes.'],
+   ['Final rehearsal',mock+' '+correct]
+  ],
+  8:[
+   ['Set a benchmark',test+' Keep the marked work for a halfway comparison.'],
+   ['Build the foundations',a+' Practise on two separate days.'],
+   ['Expand your range',b+' Write down the rule you used most often.'],
+   ['Halfway check','Repeat the opening exercise with fresh questions. Compare your score and time with week 1.'],
+   ['Tackle your weakest skill',c+' Ask for feedback on the part that still feels unclear.'],
+   ['Practise independently',d+' Repeat the hardest part after a two-day break.'],
+   ['Timed rehearsal',mock+' Separate mistakes caused by rushing from gaps in understanding.'],
+   ['Check your progress',correct+' Compare your final work with week 4 and prepare a single revision sheet.']
+  ],
+  12:[
+   ['Assess your starting point',test+' Keep your results and list the skills that need attention.'],
+   ['Plan your revision','Match the mistakes to your exam topics. Choose three priorities and collect a worked example for each.'],
+   ['Master the first skill',a+' Repeat with new questions later in the week.'],
+   ['Practise a second skill',b+' Keep one corrected answer as a model.'],
+   ['Apply a new method',c+' Explain your approach before checking the solution.'],
+   ['Midpoint assessment','Repeat the week 1 exercise on new material. Compare results and move the weakest skill to the top of your list.'],
+   ['Close the gap','Spend two sessions on that skill. Use a worked example first, then attempt a similar task unaided.'],
+   ['Extend your practice',d+' Check your work against a sample answer.'],
+   ['Mix familiar and new tasks','Alternate exercises from weeks 3, 4, 5 and 8. Record accuracy and time for each skill.'],
+   ['First rehearsal',mock+' Save your answers for a detailed review.'],
+   ['Correct and retest',correct+' Repeat the timed exercise on fresh material.'],
+   ['Consolidate','Compare the two rehearsals. Redo three recurring mistakes, then review your notes in short sessions and finish early.']
+  ]
+ }
+ return plans[w].map(([title,task],i)=>({
+  period:daily?(w===1?'Day '+(i+1):'Days '+(2*i+1)+'–'+(2*i+2)):'Week '+(i+1),
+  title,task
+ }))
+}
 function examPlan(i){
  subjectIndex=i
  let exam=catalog.Exams[i]
@@ -485,9 +654,21 @@ function examPlan(i){
  schedule()
 }
 function schedule(){
- const w=weeks,range=(a,b)=>a===b?'Week '+a:'Weeks '+a+'–'+b
- const slots=w===1?['Day 1','Days 2–5','Days 6–7']:w===2?['Days 1–2','Days 3–10','Days 11–14']:['Week 1',range(2,w-1),'Week '+w]
- $('#schedule').innerHTML=`<b class="planTitle">Suggested study plan</b>${[`Start with ${targets[subjectIndex]}. Mark where you lost time or needed help.`,drills[subjectIndex],'Complete a timed practice set. Revisit your error log and plan a lighter final evening.'].map((s,i)=>`<div><strong>${slots[i]}</strong><p>${s}</p></div>`).join('')}<button id="printPlan">Print or save plan</button>`
+ const tasks=buildPlan(examIds[subjectIndex],weeks)
+ const count=tasks.length
+ const rows=tasks.map(({period,title,task})=>`<div><strong>${period} · ${title}</strong><p>${task}</p></div>`)
+ const extra=count>4
+ $('#schedule').innerHTML=`<b class="planTitle">${catalog.Exams[subjectIndex]} · ${weeks}-week plan</b>
+ ${rows.slice(0,extra?3:count).join('')}
+ ${extra?`<section id="laterTasks" hidden>${rows.slice(3).join('')}</section><button id="expandPlan" aria-expanded="false" aria-controls="laterTasks">Show full plan</button>`:''}
+ <button id="printPlan">Print or save plan</button>`
+ if(extra)$('#expandPlan').onclick=e=>{
+  const btn=e.currentTarget, more=$('#laterTasks')
+  more.hidden=!more.hidden
+  btn.setAttribute('aria-expanded',String(!more.hidden))
+  btn.textContent=more.hidden?'Show full plan':'Show less'
+  if(more.hidden)$('#schedule').scrollIntoView({block:'start'})
+ }
  $('#weeks').onchange=e=>{weeks=+e.target.value;schedule()}
  $('#printPlan').onclick=()=>window.print()
 }

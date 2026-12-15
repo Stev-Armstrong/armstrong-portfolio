@@ -619,3 +619,10 @@ body.withDialog{overflow:hidden}
 #galleryPages button:disabled{opacity:.35;pointer-events:none}
 #resultGrid:focus{outline:none}
 #resultGrid{scroll-margin-top:12px}
+.papers a.freePaper{background:#ffdf68;box-shadow:inset 0 0 0 2px white}
+.papers a:nth-child(n+11){font-size:clamp(14px,1.3vw,18px);gap:4px;line-height:1.2}
+.papers a svg{flex:none}
+.tryExam{margin:0 0 25px}
+.examActions{gap:15px}
+.examActions button,.examActions button:hover{background:none;color:var(--blue);padding:10px 0}
+@media(max-width:580px){.examActions{justify-content:center}}

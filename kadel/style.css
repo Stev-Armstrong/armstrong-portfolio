@@ -636,3 +636,37 @@ small{font-size:14px;font-weight:650;letter-spacing:0;text-transform:none;margin
  #schedule strong{font-size:12pt}
  #examplan .plan,#schedule{animation:none;box-shadow:none}
 }
+
+dialog{scroll-padding-block:28px 100px}
+dialog .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+dialog .fields label{display:flex;flex-direction:column}
+dialog .fields :is(select,input){margin-top:auto;min-width:0;height:49px;text-overflow:ellipsis}
+dialog .fields label{gap:6px}
+dialog .wide{grid-column:1/-1}
+.fieldHint{font-size:14px;font-weight:450;color:var(--muted);line-height:1.45}
+dialog textarea{width:100%;padding:12px;resize:vertical;min-height:94px;border-radius:10px;border:1px solid #aab9d0;font:400 16px/1.45 DM,Arial,sans-serif;color:var(--ink)}
+dialog :is(input,textarea,select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+dialog .draft{border-radius:14px;line-height:1.7}
+dialog .formbar{gap:8px;z-index:1;margin-top:20px;box-shadow:0 -10px 18px #fff9}
+.handoff{text-align:center;padding:14px 0 8px}
+.handoff p{margin:18px auto;max-width:43ch}
+.handoff .btn,.handoff .back{margin:4px;padding:14px 21px}
+#copyMessage{background:var(--ice);color:var(--blue);padding:11px 19px}
+#copyMessage:hover{background:var(--blue);color:white}
+@media(prefers-reduced-motion:no-preference){
+.handoff svg{animation:chatIn .55s cubic-bezier(.25,1.5,.45,1) both}
+.handoff g circle{animation:chatDots .5s ease-in-out 3 alternate}
+.handoff g circle:nth-child(2){animation-delay:.12s}
+.handoff g circle:last-child{animation-delay:.24s}
+@keyframes chatIn{from{opacity:0;transform:scale(.6) rotate(-10deg)}}
+@keyframes chatDots{to{transform:translateY(-5px)}}
+}
+@media(max-width:540px){
+dialog .fields{grid-template-columns:minmax(0,1fr);gap:15px}
+dialog .fields label{font-size:15px}
+dialog .fields :is(input,select){padding:10px}
+dialog .formbar :is(button,.btn){font-size:14px;padding:13px 15px}
+dialog .formbar{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+dialog .draft{font-size:15px;padding:14px}
+}
+#perChild{margin:0;padding:11px 15px;background:#e9f7f0;color:#125438;border-radius:10px;font-size:15px;font-weight:600}

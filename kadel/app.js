@@ -154,22 +154,215 @@ const flash=dark('Quick practice','Can you explain your answer?',`<div class="de
 const apply='<a class="btn" href="https://kadeltutors.com/become-a-tutor/">Open tutor application →</a>'
 const checks=`<section class="wrap section split onboarding"><div><small>Before you apply</small><h2>Put your teaching experience on paper.</h2><p>Use this checklist to prepare. You’ll submit your CV through the existing Kadel application form.</p>${apply}</div><div class="sheet reveal"><small>Application checklist</small><progress max="4" value="0"></progress>${['Update your CV with your qualifications.','List subjects, classes and curricula you teach.','Note your location and weekly availability.','Ask your referees before sharing their details.'].map(s=>`<label><input type="checkbox">${s}</label>`).join('')}<output aria-live="polite">0 of 4 ready</output></div></section>`
 const contactPanel=(partner=false)=>`<section id="message" class="wrap section split compose"><div><small>${partner?'Partnership enquiry':'Contact options'}</small><h2>${partner?'What do you have in mind?':'Choose how to reach us.'}</h2>${partner?'<p>Tell us about your school, event or resource, who it’s for and what you’d like Kadel to contribute.</p>':'<a href="tel:+2348104525055">+234 810 452 5055</a><a href="tel:+2348183496780">+234 818 349 6780</a>'}<a href="mailto:info@kadeltutors.com">info@kadeltutors.com</a></div><div class="composer"><label>Topic<select id="topic">${(partner?['School programme','Educational event','Learning resource','Other partnership']:['Private tutoring','Exam preparation','Tech lessons','Becoming a tutor','Existing lessons','Other enquiry']).map(t=>'<option>'+t+'</option>').join('')}</select></label><label>Your message<textarea maxlength="500" id="words" rows="4" placeholder="${partner?'Our school is planning…':'I would like to ask about…'}"></textarea></label><p>Leave out children’s private details. Review and send your draft in the app you choose.</p><div id="drafts" class="actions"></div></div></section>`
+
+const awards=[
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/TIWA-JAMB-768x439.jpg",
+  "group": "JAMB 2026",
+  "label": "333 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/NAZA-JAMB-768x439.jpg",
+  "group": "JAMB 2026",
+  "label": "284 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/JOSHUA-JAMB-768x439.jpg",
+  "group": "JAMB 2026",
+  "label": "273 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/DANIELLA-JAMB-768x439.jpg",
+  "group": "JAMB 2026",
+  "label": "265 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/ISRAEL-JAMB-768x439.jpg",
+  "group": "JAMB 2026",
+  "label": "218 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-04-21-at-1.18.57-PM-768x809.jpeg",
+  "group": "WAEC 2025",
+  "label": "A1 in Physics"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.18.49-AM-768x809.jpeg",
+  "group": "WAEC 2025",
+  "label": "A1 in Commerce"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.18.51-AM-768x809.jpeg",
+  "group": "WAEC 2025",
+  "label": "A1 in General Mathematics"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.18.52-AM-1-768x809.jpeg",
+  "group": "WAEC 2025",
+  "label": "A1 in Chemistry"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.18.52-AM-768x809.jpeg",
+  "group": "WAEC 2025",
+  "label": "A1 in Technical Drawing"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.18.53-AM-768x809.jpeg",
+  "group": "WAEC 2025",
+  "label": "A1 in Government"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.04-AM-1-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "329 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.03-AM-1-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "326 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.05-AM-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "325 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-04-21-at-1.49.57-PM-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "279 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.06-AM-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "273 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.02-AM-1-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "272 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.03-AM-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "256 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.07-AM-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "248 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.02-AM-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "233 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-14-at-1.19.04-AM-768x960.jpeg",
+  "group": "JAMB 2025",
+  "label": "219 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2024/06/KADEL-JAMB-CONGRATULATION-TEMPLATE-768x735.jpg",
+  "group": "JAMB 2024",
+  "label": "290 / 400"
+ },
+ {
+  "url": "https://kadeltutors.com/wp-content/uploads/2024/06/CHOLE-768x735.jpg",
+  "group": "JAMB 2024",
+  "label": "287 / 400"
+ }
+]
+const groups=['All results','JAMB 2026','WAEC 2025','JAMB 2025','JAMB 2024']
+const trophy=`<svg aria-hidden="true" class="cup" viewBox="0 0 92 84" fill="none" stroke="#102657" stroke-linejoin="round" stroke-width="3"><path d="M24 15H6Q6 44 34 43M67 15H86Q84 44 58 43" stroke-width="5"/><path fill="#ffca32" d="M20 7H72Q72 48 51 52L53 65H62V74H30V65H39L41 52Q20 48 20 7Z"/><path d="M46 17 50 25 59 26 52 33 54 41 46 37 38 41 40 33 33 26 42 25Z" fill="white" stroke-width="2"/></svg>`
+const featureResults=`<section class="honours" id="achievers"><div class="wrap"><div><small>Student achievements</small><h2>Meet our <em>achievers.</em></h2><p>Celebrate the work behind our students’ JAMB and WAEC results, from 2024 to 2026.</p><a href="#results" class="btn">View all 23 results ${arrow}</a></div><div class="spotlight reveal">${trophy}<div id="featured"></div><div class="resultTools"><button data-shift="-1" aria-label="Previous featured result">${arrow}</button><span id="position" aria-live="polite"></span><button data-shift="1" aria-label="Next featured result">${arrow}</button></div></div></div></section>`
+const archive=`<section class="wrap section archiveHead"><small>Student achievements</small><h1>Our <em>results gallery.</em></h1><p>Explore individual results published by Kadel. Select a poster to see the full subject breakdown.</p><div class="filters">${groups.map((s,i)=>`<button data-cohort="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div><div id="resultGrid"></div><p class="credit">Posters from <a href="https://kadeltutors.com/" target="_blank" rel="noopener noreferrer">Kadel’s achievement gallery</a>. For current enquiries, use <a href="https://wa.me/2348104525055">WhatsApp +234 810 452 5055</a>.</p></section>`
+let showing=awards,featureNumber=0,lightList=[],lightPosition=0
+const featured=awards.slice(0,5)
+function awardImage(a,full=false){
+ return `<img src="${a.url}" alt="${a.group} · ${a.label}" referrerpolicy="no-referrer" loading="${full?'eager':'lazy'}">`
+}
+function card(a,i){
+ return `<button class="poster" data-poster="${i}" aria-label="Enlarge ${a.group} result, ${a.label}"><span class="photoArea">${awardImage(a)}</span><span class="caption"><span>${a.group}</span><b>${a.label}</b>${arrow}</span></button>`
+}
+function spotlight(i){
+ featureNumber=(i+featured.length)%featured.length
+ $('#featured').innerHTML=card(featured[featureNumber],featureNumber)
+ $('#position').textContent=(featureNumber+1)+' / '+featured.length
+}
+function drawGrid(i){
+ showing=i?awards.filter(a=>a.group===groups[i]):awards
+ all('[data-cohort]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cohort===i))
+ $('#resultGrid').innerHTML=groups.slice(1).map(g=>{
+ const list=showing.filter(a=>a.group===g)
+ return list.length?`<section data-year="${g}"><h2>${g} <span>${list.length} results</span></h2><div class="posters">${list.map(a=>card(a,showing.indexOf(a))).join('')}</div></section>`:''
+ }).join('')
+}
+function openPoster(i){
+ lightPosition=(i+lightList.length)%lightList.length
+ const a=lightList[lightPosition]
+ modal.classList.add('viewer')
+ content.innerHTML=`<h2 id="title" aria-live="polite">${a.group} · ${a.label}</h2><a class="enlarged" href="${a.url}" target="_blank" rel="noopener noreferrer">${awardImage(a,true)}</a><div class="resultTools"><button data-turn="-1" aria-label="Previous result">${arrow}</button><span>${lightPosition+1} / ${lightList.length}</span><button data-turn="1" aria-label="Next result">${arrow}</button></div><a class="link" href="${a.url}" target="_blank" rel="noopener noreferrer">Open original poster ${arrow}</a>`
+ if(!modal.hasAttribute('open'))modal.showModal()
+ modal.scrollTop=0
+}
+document.addEventListener('error',e=>{
+ const img=e.target
+ if(img.tagName==='IMG'&&img.closest('.photoArea,.enlarged'))img.replaceWith(document.createTextNode('Poster unavailable. Try the original link.'))
+},true)
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const d=b.dataset
+ if('shift'in d)spotlight(featureNumber+Number(d.shift))
+ if('cohort'in d)drawGrid(+d.cohort)
+ if('poster'in d){lightList=$('#featured')?featured:showing;openPoster(+d.poster)}
+ if('turn'in d){openPoster(lightPosition+Number(d.turn));$('[data-turn="'+d.turn+'"]').focus({preventScroll:true})}
+})
+document.addEventListener('keydown',e=>{
+ if(!modal.hasAttribute('open')||!modal.classList.contains('viewer'))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();openPoster(lightPosition+(e.key==='ArrowRight'?1:-1))}
+})
+let touchX,touchY
+document.addEventListener('touchstart',e=>{
+ touchX=touchY=null
+ if(e.touches.length===1&&e.target.closest('.enlarged,#featured')){
+ touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}
+},{passive:true})
+document.addEventListener('touchend',e=>{
+ if(touchX===null||touchX===undefined||e.touches.length)return
+ const dx=touchX-e.changedTouches[0].clientX,dy=touchY-e.changedTouches[0].clientY
+ touchX=null
+ if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.5)return
+ const dir=dx>0?1:-1
+ if(modal.hasAttribute('open'))openPoster(lightPosition+dir);else if($('#featured'))spotlight(featureNumber+dir)
+},{passive:true})
+modal.addEventListener('close',()=>{if(!modal.hasAttribute('open')){modal.classList.remove('viewer');content.innerHTML=''}})
+if(typeof modal.showModal!=='function'||typeof modal.close!=='function'){
+ modal.classList.add('legacy')
+ let previous
+ modal.showModal=()=>{previous=document.activeElement;modal.setAttribute('open','');document.body.classList.add('withDialog');$('.close').focus()}
+ modal.close=()=>{if(!modal.hasAttribute('open'))return;modal.removeAttribute('open');document.body.classList.remove('withDialog');modal.dispatchEvent(new Event('close'));if(previous)previous.focus()}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.close()})
+}
+
+
 const pages={
- home:home+explore+prep+process+lab+stories+questions,
+ results:archive,
+ home:home+explore+prep+featureResults+process+lab+stories+questions,
  tutoring:hero('Private tutoring','A tutor who <em>gets your child.</em>','From tricky fractions to a first line of code, choose the subjects your child needs and the setting that helps them focus.',gotoSection('picker','Build a shortlist'),'online','A learner attending an online class','book','One to one')+'<section class="wrap section" id="picker"></section>'+lessons+dark('A starting point','What should I bring to a consultation?','<p>A recently marked assignment is a good place to start. Circle one question your child found difficult and one they solved confidently. A tutor can learn a lot from the difference.</p>'+find('Plan a free consultation')),
  tech:hero('Kadel tech skills','From first sketch to <em>working app.</em>','Try coding, digital design or robotics. Choose a project and see which tools you’ll learn to use.',gotoSection('skills','Explore projects'),'design','Learner creating a digital illustration','code','Create & build')+courses.replace('<section ','<section id="skills" ')+photoStory('makers','Learners working together on a prototype','Choosing a course','Where should I start?','<p>Choose what you’d like to make. We’ll suggest a starting point and a skill to explore next.</p><div id="match"></div>')+dark('Try a coding challenge','What will this Python code print?','<div id="codequiz"></div>'),
- exams:hero('Exam preparation','Make every <em>study day</em> count.','Pick your exam, turn the time you have into a revision plan and take the topics you find hardest to a tutor.',gotoSection('examplan','Plan my revision'),'exam','A student completing a written test','clock','Exam prep')+'<section class="wrap section" id="examplan"></section>'+dark('A practice routine','What to do with a wrong answer.','<ol class="numbered"><li>Mark where you first went off track.</li><li>Close the solution and try again.</li><li>Tomorrow, solve a new question on the same topic.</li></ol>'+link('resources','Try the study guides')),
+ exams:hero('Exam preparation','Make every <em>study day</em> count.','Pick your exam, turn the time you have into a revision plan and take the topics you find hardest to a tutor.',gotoSection('examplan','Plan my revision'),'exam','A student completing a written test','clock','Exam prep')+'<section class="wrap section" id="examplan"></section>'+'<div class="wrap examResults"><a class="link" href="#results">Explore student results '+arrow+'</a></div>'+dark('A practice routine','What to do with a wrong answer.','<ol class="numbered"><li>Mark where you first went off track.</li><li>Close the solution and try again.</li><li>Tomorrow, solve a new question on the same topic.</li></ol>'+link('resources','Try the study guides')),
  resources:hero('Resources','A little practice <em>goes a long way.</em>','Learn how to spot a maths mistake, organise a revision week or get more from an online lesson.',gotoSection('guides','Browse study guides'),'guides','Notepad and geometry tools','pencil','Study notes')+guideList+flash,
  about:hero('Our story','It started with <em>parents asking.</em>','In 2013, families kept asking Adeoluwa Omonijo and his team for help finding tutors. Today Kadel Educational Consult supports learners at home in Lagos and online.',link('contact','Talk to the team'),'about','An education consultation','heart','Since 2013')+photoStory('family','Father and daughter working together','Our approach','Who will sit beside your child?','<p>Subject knowledge matters. So does how a tutor responds when a child says, “I still don’t understand.”</p><p>We interview tutors and check their qualifications and references. When we match a family, we also consider personality, learning style, location and schedule.</p>'+link('tutoring','Explore tutoring'))+reports,
  teach:hero('Become a tutor','Help someone say <em>“I get it.”</em>','We look for tutors who listen closely, explain difficult ideas in different ways and give parents feedback they can use.',gotoSection('checklist','Prepare my application'),'teach','A tutor explaining a lesson','bulb','Teach with us')+checks.replace('<section ','<section id="checklist" ')+dark('Joining Kadel','What happens after I apply?','<ol class="numbered"><li><b>Interview</b> Discuss how you teach and the classes you know best.</li><li><b>References</b> Kadel checks references before introducing tutors to families.</li><li><b>Matching</b> The team considers subject, location, schedule and learning style.</li></ol>'+link('contact','Ask about teaching')),
  contact:hero('Contact Kadel','Let’s talk about <em>learning.</em>','Have a question about subjects, fees or an existing lesson? Talk to our team on WhatsApp or draft a message below.',chat('Chat on WhatsApp','Hello Kadel, I have a question about lessons.'),'support','Education support specialist answering a call','talk','Talk to us')+contactPanel()+questions,
  business:hero('Business hub','Let’s build something <em>for learners.</em>','Planning a school workshop, a revision programme or an educational event? Tell us how you’d like to work together.',gotoSection('message','Propose a partnership'),'partners','Two educators discussing workshop materials','bulb','Partnerships')+contactPanel(true),
- privacy:`<section class="wrap section privacy"><div>${sketch('lock')}<small>Privacy on this preview</small><h1>Your information, <em>step by step.</em></h1></div><div>${[['On this site','GitHub Pages hosts this preview and may log page requests. We don’t use advertising trackers. Your form choices and notes stay in page memory until you refresh or close the page.'],['When you open a draft','Opening WhatsApp or email shares your draft with that service. Send it there to contact Kadel. Avoid including children’s names, diagnoses or exact addresses.'],['When you apply to teach','The application and blog links open the existing Kadel website. Other sites and messaging services have their own privacy practices.']].map(([h,p])=>`<article><h3>${h}</h3><p>${p}</p></article>`).join('')}${link('contact','Contact Kadel')}</div></section>`
+ privacy:`<section class="wrap section privacy"><div>${sketch('lock')}<small>Privacy on this preview</small><h1>Your information, <em>step by step.</em></h1></div><div>${[['On this site','GitHub Pages hosts this preview and may log page requests. Results posters load directly from kadeltutors.com, which receives image requests from your browser. We don’t use advertising trackers. Your form choices and notes stay in page memory until you refresh or close the page.'],['When you open a draft','Opening WhatsApp or email shares your draft with that service. Send it there to contact Kadel. Avoid including children’s names, diagnoses or exact addresses.'],['When you apply to teach','The application and blog links open the existing Kadel website. Other sites and messaging services have their own privacy practices.']].map(([h,p])=>`<article><h3>${h}</h3><p>${p}</p></article>`).join('')}${link('contact','Contact Kadel')}</div></section>`
 }
 
 function closeMenu(){menu.setAttribute('aria-expanded','false');$('header').classList.remove('open')}
 menu.onclick=()=>{let open=$('header').classList.toggle('open');menu.setAttribute('aria-expanded',open)}
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const select=(n,label,list)=>`<label>${label}<select required name="${n}"><option value="">Choose one</option>${list.map(i=>`<option ${state[n]===i?'selected':''}>${i}</option>`).join('')}</select></label>`
 
 let state={stage:'',mode:'',days:'Flexible',curriculum:'Not sure',area:'',count:'1',duration:'2 hours',gender:'No preference',start:'',notes:''}
@@ -270,7 +463,7 @@ document.addEventListener('click',e=>{
  $('#feedback').textContent=+d.answer===2?'Correct! Starting at 2, the loop adds 2 three times. The score goes from 2 to 4, 6 and finally 8.':'Try again. The score starts at 2, and range(3) runs the loop three times.'
  }
  for(let key of ['goal','report','next','flip','cat','exam','pick']){
- if(key in d){const dest=key==='next'?'[data-flip]':'[data-'+key+'="'+d[key]+'"]';$(dest)?.focus({preventScroll:true})}
+ if(key in d){const dest=key==='next'?'[data-flip]':'[data-'+key+'="'+d[key]+'"]';if($(dest))$(dest).focus({preventScroll:true})}
  }
 })
 
@@ -333,14 +526,16 @@ function onScroll(){
  })
 }
 addEventListener('scroll',onScroll,{passive:true})
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}))
+const observer=typeof IntersectionObserver==='undefined'?{observe:el=>el.classList.add('visible'),disconnect:()=>{}}:new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}))
 function render(){
  cancelAnimationFrame(motion);closeMenu();modal.close();observer.disconnect()
  const k=location.hash.slice(1)||'home'
  const examIndex=/^exam-[0-9]$/.test(k)?+k.slice(5):-1
- const key=examIndex>=0?'exams':['primary','secondary'].includes(k)?'tutoring':k==='guides'?'resources':Object.hasOwn(pages,k)?k:'home'
+ const key=examIndex>=0?'exams':['primary','secondary'].includes(k)?'tutoring':k==='guides'?'resources':Object.prototype.hasOwnProperty.call(pages,k)?k:'home'
  main.innerHTML=pages[key]+(['teach','privacy','business'].includes(key)?'':end)
  main.dataset.page=key
+ if($('#featured'))spotlight(0)
+ if($('#resultGrid'))drawGrid(0)
  if($('#picker'))picker(k==='secondary'?cats[1]:cats[0])
  if($('#examplan'))examPlan(Math.max(0,examIndex))
  initPages();if($('#showcase'))showcase(0)

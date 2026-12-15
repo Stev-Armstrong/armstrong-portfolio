@@ -615,3 +615,7 @@ body.withDialog{overflow:hidden}
 .archiveTitle h1{margin-bottom:8px}
 }
 @media(max-width:370px){.archiveTitle h1{font-size:23px}.rays{width:.7em}}
+#galleryPages[hidden]{display:none}
+#galleryPages button:disabled{opacity:.35;pointer-events:none}
+#resultGrid:focus{outline:none}
+#resultGrid{scroll-margin-top:12px}

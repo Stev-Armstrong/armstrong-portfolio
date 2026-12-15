@@ -285,21 +285,61 @@ const featured=[0,3,11,21,1,15,4,12,2]
  .map(i=>awards[i])
 const accent=`<svg class="rays" viewBox="0 0 52 50" aria-hidden="true"><path d="M7 28 15 5M20 34 39 13M28 45 49 39" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`
 const featureResults=`<section class="honours" id="achievers"><div class="wrap"><div class="alumni"><small>Student achievements</small><h2>Meet our <em>achievers.${accent}</em></h2><a href="#results" class="link">Explore all 23 results ${arrow}</a></div><div class="spotlight reveal"><button data-shift="-1" aria-label="Previous featured results">${arrow}</button><div id="featured" aria-live="polite"></div><button data-shift="1" aria-label="Next featured results">${arrow}</button></div></div></section>`
-const archive=`<section class="wrap archiveHead"><div class="archiveTitle"><div><small>Kadel Educational Consult</small><h1>Student <em>achievements${accent}</em></h1></div><span id="numResults" aria-live="polite"></span></div><div class="switchbar"><select id="cohortMobile" aria-label="Filter by exam and year">${groups.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select><div class="cohorts">${groups.map((s,i)=>`<button data-cohort="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div><div class="viewChoice"><button data-layout="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg></button><button data-layout="rows" aria-label="List view" title="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2.5"/></svg></button></div></div><div id="resultGrid"></div><p class="credit">Original posters from <a href="https://kadeltutors.com/" target="_blank" rel="noopener noreferrer">Kadel’s achievement gallery</a>. For enquiries, use <a href="https://wa.me/2348104525055">WhatsApp +234 810 452 5055</a>.</p></section>`
+const archive=`<section class="wrap archiveHead"><div class="archiveTitle"><div><small>Kadel Educational Consult</small><h1>Student <em>achievements${accent}</em></h1></div><span id="numResults" aria-live="polite"></span></div><div class="switchbar"><select id="cohortMobile" aria-label="Filter by exam and year">${groups.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select><div class="cohorts">${groups.map((s,i)=>`<button data-cohort="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div><div class="viewChoice"><button data-layout="grid" aria-label="Grid view" title="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg></button><button data-layout="rows" aria-label="List view" title="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2.5"/></svg></button></div></div><div id="resultGrid" tabindex="-1"></div><div id="galleryPages" class="resultTools" hidden></div><p class="credit">Original posters from <a href="https://kadeltutors.com/" target="_blank" rel="noopener noreferrer">Kadel’s achievement gallery</a>. For enquiries, use <a href="https://wa.me/2348104525055">WhatsApp +234 810 452 5055</a>.</p></section>`
 let showing=awards,featureNumber=0,lightList=[],lightPosition=0
 function awardImage(a,full=false){
  return `<img src="${a.url}" alt="${full?a.first+' · '+a.group+' · '+a.label:''}" referrerpolicy="no-referrer" loading="${full?'eager':'lazy'}">`
+}
+// Observe the cropped portrait, not the much larger source poster.
+const smallGallery=matchMedia('(max-width: 980px)')
+let galleryPage=0
+function requestPortrait(el){
+ if(!el.isConnected||!el.dataset.source)return
+ const src=el.dataset.source
+ delete el.dataset.source
+ const img=new Image()
+ img.alt=''
+ img.referrerPolicy='no-referrer'
+ img.decoding='async'
+ el.appendChild(img)
+ img.src=src
+}
+const portraits=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting&&entry.intersectionRatio>0){
+   portraits.unobserve(entry.target)
+   requestPortrait(entry.target)
+  }
+ })
+},{threshold:0.01})
+function checkVisible(){
+ if(portraits)return
+ all('.photoArea[data-source]').forEach(el=>{
+  const r=el.getBoundingClientRect()
+  if(r.bottom>0&&r.top<innerHeight)requestPortrait(el)
+ })
+}
+if(!portraits){
+ addEventListener('scroll',checkVisible,{passive:true})
+ addEventListener('resize',checkVisible)
+}
+function observePortraits(){
+ if(portraits){
+  portraits.disconnect()
+  all('.photoArea[data-source]').forEach(el=>portraits.observe(el))
+ }else requestAnimationFrame(checkVisible)
 }
 function card(a,i,homeCard=false){
  const [x,y,w]=a.crop
  const waec=a.group.startsWith('WAEC')
  const grade=waec?`<strong>A1</strong> <span>${a.label.slice(6)}</span>`:`<strong>${a.label.split(' ')[0]}</strong><span> / 400</span>`
- const portrait=`<span class="photoArea" style="--zoom:${76800/w}%;--left:${-100*x/w}%;--top:${-100*y/w}%"><span>${a.first[0]}</span>${awardImage(a)}</span>`
+ const portrait=`<span class="photoArea" data-source="${a.url}" style="--zoom:${76800/w}%;--left:${-100*x/w}%;--top:${-100*y/w}%"><span>${a.first[0]}</span></span>`
  return `<button class="${homeCard?'snapshot':'poster'}" data-poster="${i}" aria-label="Open ${a.first} · ${a.group} · ${a.label}" data-year="${a.group}">${portrait}<span class="who"><b>${a.first}</b><span>${a.group}</span></span><span class="mark">${grade}</span>${homeCard?'':arrow}</button>`
 }
 function spotlight(i){
  featureNumber=(i+featured.length)%featured.length
  $('#featured').innerHTML=[0,1,2].map(n=>{const j=(featureNumber+n)%featured.length;return card(featured[j],j,true)}).join('')
+ observePortraits()
 }
 function drawGrid(i){
  $('#cohortMobile').value=String(i)
@@ -307,7 +347,30 @@ function drawGrid(i){
  showing=i?awards.filter(a=>a.group===groups[i]):awards
  all('[data-cohort]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cohort===i))
  $('#numResults').textContent=showing.length+' results'
- $('#resultGrid').innerHTML=showing.map((a,i)=>card(a,i)).join('')
+ galleryPage=0
+ showGalleryPage()
+}
+function showGalleryPage(){
+ const size=smallGallery.matches?4:showing.length
+ const pages=Math.ceil(showing.length/size)
+ const start=galleryPage*size
+ $('#resultGrid').innerHTML=showing.slice(start,start+size).map((a,i)=>card(a,start+i)).join('')
+ const pager=$('#galleryPages')
+ pager.hidden=pages<=1
+ pager.innerHTML=pages<=1?'':`<button data-page-step="-1" aria-label="Previous page" ${galleryPage===0?'disabled':''}>${arrow}</button><span aria-live="polite">Page ${galleryPage+1} of ${pages}</span><button data-page-step="1" aria-label="Next page" ${galleryPage===pages-1?'disabled':''}>${arrow}</button>`
+ observePortraits()
+}
+function resizeGallery(){
+ if($('#resultGrid')){galleryPage=0;showGalleryPage()}
+}
+if(smallGallery.addEventListener)smallGallery.addEventListener('change',resizeGallery)
+else smallGallery.addListener(resizeGallery)
+function changePage(delta){
+ galleryPage+=delta
+ showGalleryPage()
+ const grid=$('#resultGrid')
+ grid.focus({preventScroll:true})
+ if(grid.getBoundingClientRect().top<80)grid.scrollIntoView({block:'start'})
 }
 
 function openPoster(i){
@@ -329,6 +392,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset
  if('shift'in d)spotlight(featureNumber+3*Number(d.shift))
  if('layout'in d){$('#resultGrid').classList.toggle('rows',d.layout==='rows');all('[data-layout]').forEach(el=>el.setAttribute('aria-pressed',el===b))}
+ if('pageStep'in d)changePage(Number(d.pageStep))
  if('cohort'in d)drawGrid(+d.cohort)
  if('poster'in d){lightList=$('#featured')?featured:showing;openPoster(+d.poster)}
  if('turn'in d){openPoster(lightPosition+Number(d.turn));$('[data-turn="'+d.turn+'"]').focus({preventScroll:true})}
@@ -543,7 +607,7 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true})
 const observer=typeof IntersectionObserver==='undefined'?{observe:el=>el.classList.add('visible'),disconnect:()=>{}}:new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}))
 function render(){
- cancelAnimationFrame(motion);closeMenu();modal.close();observer.disconnect()
+ cancelAnimationFrame(motion);closeMenu();modal.close();observer.disconnect();if(portraits)portraits.disconnect()
  const k=location.hash.slice(1)||'home'
  const examIndex=/^exam-[0-9]$/.test(k)?+k.slice(5):-1
  const key=examIndex>=0?'exams':['primary','secondary'].includes(k)?'tutoring':k==='guides'?'resources':Object.prototype.hasOwnProperty.call(pages,k)?k:'home'

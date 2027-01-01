@@ -1,0 +1,2511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Designing a clearer path to tutoring enquiries. Website design &amp; development | EdTech">
+  <title>Kadel Tutors — Case Study | Armstrong Concept</title>
+  <style>body { margin: 0; background: #08081f; }</style>
+  <link rel="stylesheet" href="./portfolio-refresh.css">
+  <script src="./portfolio-motion.js" defer></script>
+<meta property="og:title" content="Kadel Tutors — Case Study | Armstrong Concept">
+  <meta property="og:description" content="Designing a clearer path to tutoring enquiries. Website design &amp; development | EdTech">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="./portfolio-enhancements.css">
+</head>
+<body>
+<main>
+<!-- PORTFOLIO — BLOCK 1 -->
+<section id="armstrong-portfolio-intro" aria-labelledby="api-title" data-active-filter="all">
+  <header id="armstrong-site-header">
+    <a class="arm-announcement" href="./about.html">
+      <span>Embark on my voyage and uncover the path that led me to this juncture</span>
+      <span class="arm-announcement-arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <div class="arm-header-row">
+      <a class="arm-brand" href="./index.html" aria-label="Armstrong Concept home">
+        <strong>ARMSTRONG</strong> CONCEPT<span class="arm-brand-dot">.</span>
+      </a>
+
+      <button class="arm-menu-toggle" type="button"
+              aria-controls="arm-primary-nav" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" fill="none"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav id="arm-primary-nav" class="arm-nav" aria-label="Main navigation">
+        <div class="arm-nav-links">
+          <a href="./index.html">Home</a>
+          <a href="./about.html">About Me</a>
+          <a href="./service.html">Services</a>
+          <a href="./portfolio.html" aria-current="page">Portfolio</a>
+        </div>
+        <a class="arm-contact" href="./contact.html">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="api-dots" aria-hidden="true"></div>
+  <div class="api-stars" aria-hidden="true"></div>
+  <div class="api-glow" aria-hidden="true"></div>
+
+  <div class="api-container">
+    <header class="api-heading">
+      <h1 id="api-title">Kadel Tutors</h1>
+      <p>Designing a clearer path to tutoring enquiries.</p>
+    </header>
+
+    <div class="ac-actions"><a href="./portfolio.html">← Back to portfolio</a><a href="https://kadeltutors.com/" target="_blank" rel="noopener noreferrer">Visit live website ↗</a></div>
+  </div>
+</section>
+
+<style>
+  #armstrong-portfolio-intro {
+    --api-x: 50%;
+    --api-y: 30%;
+    --api-drift: 0px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0;
+    padding: 0 24px 42px;
+    background: radial-gradient(ellipse at 62% -25%,
+      #5944df 0%, #302574 40%, transparent 82%), #08081f;
+    color: #f7f6ff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  #armstrong-portfolio-intro,
+  #armstrong-portfolio-intro * {
+    box-sizing: border-box;
+  }
+
+  #armstrong-site-header {
+    position: relative;
+    z-index: 5;
+    width: min(100%, 1200px);
+    margin: 0 auto clamp(36px, 5vw, 80px);
+    padding-top: clamp(16px, 2.2vw, 32px);
+    background: transparent;
+    color: #f7f6ff;
+  }
+
+  #armstrong-site-header .arm-announcement {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: #171619;
+    color: #d0cbd7;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  #armstrong-site-header .arm-announcement:hover { color: #fff; }
+
+  #armstrong-site-header .arm-announcement-arrow,
+  #armstrong-site-header .arm-brand-dot { color: #ff826c; }
+
+  #armstrong-site-header .arm-announcement-arrow {
+    flex: none;
+    font-size: 17px;
+  }
+
+  #armstrong-site-header .arm-header-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    margin-top: clamp(12px, 1.6vw, 23px);
+  }
+
+  #armstrong-site-header .arm-brand {
+    justify-self: start;
+    color: #fff;
+    font-size: clamp(13px, 1.2vw, 17px);
+    line-height: 1.3;
+    letter-spacing: -.025em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  #armstrong-site-header .arm-nav { display: contents; }
+
+  #armstrong-site-header .arm-nav-links {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    justify-content: center;
+    gap: clamp(4px, 1vw, 14px);
+  }
+
+  #armstrong-site-header .arm-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px clamp(10px, 1.1vw, 17px);
+    border-radius: 8px;
+    color: #f7f3ff;
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease;
+  }
+
+  #armstrong-site-header .arm-nav a:hover {
+    background: rgba(255, 255, 255, .13);
+  }
+
+  #armstrong-site-header .arm-nav a[aria-current="page"],
+  #armstrong-site-header .arm-nav .arm-contact {
+    background: #c84434;
+    color: #fff;
+  }
+
+  #armstrong-site-header .arm-nav a[aria-current="page"]:hover,
+  #armstrong-site-header .arm-nav .arm-contact:hover {
+    background: #ae382b;
+  }
+
+  #armstrong-site-header .arm-nav .arm-contact {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  #armstrong-site-header .arm-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 11px;
+    border: 1px solid rgba(232, 218, 255, .4);
+    border-radius: 8px;
+    background: rgba(24, 17, 61, .65);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  #armstrong-site-header :is(a, button):focus-visible {
+    outline: 2px solid #f0dcff;
+    outline-offset: 3px;
+  }
+
+  #armstrong-portfolio-intro .api-container {
+    position: relative;
+    z-index: 2;
+    width: min(1100px, 100%);
+    margin-inline: auto;
+  }
+
+  #armstrong-portfolio-intro .api-dots {
+    position: absolute;
+    inset: -12px auto -12px -18px;
+    width: 260px;
+    background-image: radial-gradient(
+      circle, rgba(174, 155, 239, .17) 0 10px, transparent 11px);
+    background-size: 38px 38px;
+    -webkit-mask-image: linear-gradient(to right, #000, transparent);
+    mask-image: linear-gradient(to right, #000, transparent);
+    transform: translateX(var(--api-drift));
+    transition: transform .5s ease;
+    pointer-events: none;
+  }
+
+  #armstrong-portfolio-intro .api-stars,
+  #armstrong-portfolio-intro .api-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  #armstrong-portfolio-intro .api-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #e1d5ff;
+    opacity: .25;
+    animation: api-twinkle var(--duration) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+  }
+
+  #armstrong-portfolio-intro .api-glow {
+    opacity: 0;
+    background: radial-gradient(
+      370px circle at var(--api-x) var(--api-y),
+      rgba(172, 139, 255, .16), transparent 72%);
+    transition: opacity .4s ease;
+  }
+
+  #armstrong-portfolio-intro.api-active .api-glow { opacity: 1; }
+
+  #armstrong-portfolio-intro .api-heading {
+    max-width: 870px;
+    margin: 0 auto 30px;
+    text-align: center;
+  }
+
+  #armstrong-portfolio-intro h1 {
+    margin: 0 0 18px;
+    color: #f7f6ff;
+    font-size: clamp(32px, 4vw, 49px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  #armstrong-portfolio-intro .api-heading p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #bbb2d0;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  #armstrong-portfolio-intro .api-filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 13px;
+    border: 1px solid rgba(160, 131, 223, .17);
+    border-radius: 10px;
+    background: rgba(31, 24, 76, .3);
+    box-shadow: inset 0 0 20px rgba(115, 77, 208, .04);
+  }
+
+  #armstrong-portfolio-intro .api-filter {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    margin: 0;
+    padding: 11px 16px;
+    border: 1px solid #30264c;
+    border-radius: 6px;
+    background: #0b0928;
+    color: #a89cbd;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .25s ease, color .25s ease, background .25s ease,
+                border-color .25s ease, box-shadow .25s ease;
+  }
+
+  #armstrong-portfolio-intro .api-filter svg {
+    display: block;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    transition: transform .25s ease;
+  }
+
+  #armstrong-portfolio-intro .api-filter:hover {
+    transform: translateY(-2px);
+    color: #f3edff;
+    border-color: #8164b0;
+    box-shadow: 0 0 17px rgba(141, 94, 234, .17);
+  }
+
+  #armstrong-portfolio-intro .api-filter:hover svg { transform: scale(1.1); }
+
+  #armstrong-portfolio-intro .api-filter[aria-pressed="true"] {
+    color: #fff;
+    border-color: #a387dd;
+    background: linear-gradient(135deg, #342052, #15102f);
+    box-shadow: inset 0 0 12px rgba(166, 125, 255, .12),
+                0 0 15px rgba(132, 87, 226, .13);
+  }
+
+  #armstrong-portfolio-intro .api-filter:active { transform: scale(.97); }
+
+  #armstrong-portfolio-intro .api-filter:focus-visible {
+    outline: 2px solid #e1cdff;
+    outline-offset: 4px;
+  }
+
+  #armstrong-portfolio-intro.api-enter .api-heading {
+    animation: api-reveal .7s ease both;
+  }
+
+  #armstrong-portfolio-intro.api-enter .api-filters {
+    animation: api-reveal .7s ease .12s both;
+  }
+
+  #armstrong-portfolio-intro.api-paused .api-star {
+    animation-play-state: paused;
+  }
+
+  @keyframes api-twinkle {
+    from { opacity: .12; }
+    to { opacity: .6; }
+  }
+
+  @keyframes api-reveal {
+    from { opacity: 0; translate: 0 18px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @media (max-width: 767px) {
+    #armstrong-site-header .arm-header-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    #armstrong-site-header .arm-menu-toggle:not([hidden]) {
+      display: inline-flex;
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    #armstrong-site-header .arm-nav {
+      display: flex;
+      grid-column: 1 / -1;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid rgba(232, 218, 255, .24);
+      border-radius: 10px;
+      background: #18113d;
+    }
+
+    #armstrong-site-header .arm-nav-links {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #armstrong-site-header .arm-menu-toggle:not([hidden])[aria-expanded="false"] + .arm-nav {
+      display: none;
+    }
+
+    #armstrong-site-header .arm-nav-links a {
+      justify-content: flex-start;
+      padding-inline: 13px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #armstrong-portfolio-intro { padding: 0 20px 34px; }
+    #armstrong-portfolio-intro .api-heading { margin-bottom: 25px; }
+    #armstrong-portfolio-intro .api-heading p { font-size: 13px; }
+
+    #armstrong-portfolio-intro .api-filters {
+      gap: 8px;
+      padding: 10px;
+    }
+
+    #armstrong-portfolio-intro .api-filter {
+      padding: 10px 12px;
+      font-size: 11px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #armstrong-portfolio-intro *,
+    #armstrong-portfolio-intro *::before {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    #armstrong-portfolio-intro .api-dots,
+    #armstrong-portfolio-intro .api-filter:hover,
+    #armstrong-portfolio-intro .api-filter:hover svg,
+    #armstrong-portfolio-intro .api-filter:active {
+      transform: none;
+    }
+
+    #armstrong-portfolio-intro .api-glow { display: none; }
+  }
+</style>
+
+<script>
+(() => {
+  const widget = document.currentScript?.closest(".elementor-widget-html");
+  const root = widget?.querySelector("#armstrong-portfolio-intro") ||
+    document.getElementById("armstrong-portfolio-intro");
+
+  if (!root || root.dataset.apiReady) return;
+  root.dataset.apiReady = "true";
+
+  const header = root.querySelector("#armstrong-site-header");
+  const menuButton = header.querySelector(".arm-menu-toggle");
+  const menuLabel = menuButton.querySelector("span");
+
+  function setMenuOpen(isOpen) {
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuLabel.textContent = isOpen ? "Close" : "Menu";
+  }
+
+  menuButton.addEventListener("click", () => {
+    setMenuOpen(menuButton.getAttribute("aria-expanded") === "false");
+  });
+
+  header.addEventListener("keydown", event => {
+    if (event.key === "Escape" &&
+        menuButton.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+
+  matchMedia("(min-width: 768px)").addEventListener("change", event => {
+    if (event.matches) setMenuOpen(false);
+  });
+
+  menuButton.hidden = false;
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const filters = Array.from(root.querySelectorAll(".api-filter"));
+
+  // Block 2 listens for this event to filter the project gallery.
+  filters.forEach(button => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.filter;
+      root.dataset.activeFilter = category;
+
+      filters.forEach(filter => {
+        filter.setAttribute("aria-pressed", String(filter === button));
+      });
+
+      document.dispatchEvent(new CustomEvent(
+        "armstrong:portfolio-filter",
+        { detail: { category } }
+      ));
+    });
+  });
+
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < 42; i++) {
+    const star = document.createElement("span");
+    star.className = "api-star";
+    star.style.left = `${(i * 37.7 + 5) % 100}%`;
+    star.style.top = `${(i * 23.3 + 12) % 100}%`;
+    star.style.setProperty("--duration", `${3 + i % 5}s`);
+    star.style.setProperty("--delay", `${-(i % 7)}s`);
+    fragment.appendChild(star);
+  }
+
+  root.querySelector(".api-stars").appendChild(fragment);
+
+  let frame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  function reset() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    root.classList.remove("api-active");
+    root.style.setProperty("--api-drift", "0px");
+  }
+
+  root.addEventListener("pointermove", event => {
+    if (reduced.matches || !fine.matches || event.pointerType === "touch") return;
+
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+
+    if (frame) return;
+
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const bounds = root.getBoundingClientRect();
+      const x = pointerX - bounds.left;
+
+      root.style.setProperty("--api-x", `${x}px`);
+      root.style.setProperty("--api-y", `${pointerY - bounds.top}px`);
+      root.style.setProperty("--api-drift", `${(x / bounds.width - .5) * -10}px`);
+      root.classList.add("api-active");
+    });
+  }, { passive: true });
+
+  root.addEventListener("pointerleave", reset);
+  root.addEventListener("pointercancel", reset);
+  window.addEventListener("blur", reset);
+  reduced.addEventListener("change", reset);
+  fine.addEventListener("change", reset);
+
+  if ("IntersectionObserver" in window) {
+    let entered = false;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      root.classList.toggle("api-paused", !entry.isIntersecting);
+
+      if (!entry.isIntersecting) reset();
+
+      if (entry.isIntersecting && !entered) {
+        if (!reduced.matches) root.classList.add("api-enter");
+        entered = true;
+      }
+    }, { threshold: .1 });
+
+    observer.observe(root);
+  }
+})();
+</script>
+
+<!-- PORTFOLIO — BLOCK 2: PROJECT GALLERY -->
+<section id="ac-case-content" class="ac-case-study" aria-label="Kadel Tutors case study"><div class="ac-case-inner"><p class="ac-case-scope">Website design &amp; development | EdTech</p><figure class="ac-case-visual"><img src="./assets/case-studies/kadel-web-detail.webp" alt="Kadel Tutors project visual" loading="eager"><figcaption>Dated capture of the redesign, 19 Dec 2026. Not an old-site comparison.</figcaption></figure><div class="ac-case-grid"><article><h2>Challenge</h2><p>Families need to find tutoring services, understand options and make an enquiry with confidence. The site needed to organize educational services into an approachable, responsive experience.</p></article><article><h2>Role &amp; approach</h2><p>I designed and developed the website, organizing tutoring services, exam preparation, student projects and enquiry routes. I used clearer hierarchy, focused navigation and prominent contact options.</p></article><article><h2>Design decisions</h2><p>Service routes and trust-building information help families choose the right offering. The enquiry journey deliberately supports remote families and WhatsApp handoff.</p></article><article><h2>Evidence &amp; outcomes</h2><p>The live website was retrieved previously. The visual is an authentic dated redesign capture; current visual parity and conversion metrics have not been independently established.</p></article></div><div class="ac-actions"><a href="./portfolio.html">Explore more projects</a><a href="./contact.html?reason=project">Discuss a project</a></div></div></section>
+
+<style>
+  #armstrong-portfolio-gallery {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:38px 24px 75px;
+    background:#08081f;
+    color:#f7f6ff;
+    font-family:Arial,Helvetica,sans-serif;
+  }
+
+  #armstrong-portfolio-gallery,
+  #armstrong-portfolio-gallery * {
+    box-sizing:border-box;
+  }
+
+  #armstrong-portfolio-gallery [hidden] {
+    display:none !important;
+  }
+
+  #armstrong-portfolio-gallery::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    top:0;
+    left:50%;
+    width:min(1000px,100%);
+    height:150px;
+    transform:translateX(-50%);
+    background:radial-gradient(
+      ellipse at top,
+      rgba(104,72,226,.1),
+      transparent 72%
+    );
+    pointer-events:none;
+  }
+
+  #armstrong-portfolio-gallery .apg-container {
+    width:min(1100px,100%);
+    margin-inline:auto;
+  }
+
+  #armstrong-portfolio-gallery .apg-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    gap:45px 27px;
+  }
+
+  #armstrong-portfolio-gallery .apg-card {
+    --apg-x:50%;
+    --apg-y:50%;
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    overflow:hidden;
+    border:1px solid transparent;
+    border-radius:10px;
+    background:transparent;
+    transition:
+      border-color .3s ease,
+      background .3s ease,
+      box-shadow .3s ease;
+  }
+
+  #armstrong-portfolio-gallery .apg-card::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    opacity:0;
+    background:radial-gradient(
+      300px circle at var(--apg-x) var(--apg-y),
+      rgba(139,99,246,.14),
+      transparent 72%
+    );
+    transition:opacity .3s ease;
+    pointer-events:none;
+  }
+
+  #armstrong-portfolio-gallery .apg-card:hover,
+  #armstrong-portfolio-gallery .apg-card:focus-within {
+    border-color:#403052;
+    background:rgba(22,17,43,.45);
+    box-shadow:0 12px 28px rgba(0,0,0,.16);
+  }
+
+  #armstrong-portfolio-gallery .apg-card:hover::before,
+  #armstrong-portfolio-gallery .apg-card:focus-within::before {
+    opacity:1;
+  }
+
+  #armstrong-portfolio-gallery .apg-image {
+    position:relative;
+    display:block;
+    overflow:hidden;
+    aspect-ratio:4/3;
+    border:1px solid #30283f;
+    border-radius:8px;
+    background:#111124;
+    text-decoration:none;
+  }
+
+  #armstrong-portfolio-gallery .apg-image img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transition:transform .6s cubic-bezier(.2,.7,.3,1);
+  }
+
+  #armstrong-portfolio-gallery .apg-image:hover img {
+    transform:scale(1.035);
+  }
+
+  #armstrong-portfolio-gallery .apg-status {
+    position:absolute;
+    top:10px;
+    left:10px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 8px;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:20px;
+    background:rgba(8,8,25,.88);
+    color:#fff;
+    font-size:9px;
+    line-height:1.4;
+  }
+
+  #armstrong-portfolio-gallery .apg-status > span {
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#8ae0b2;
+    box-shadow:0 0 8px rgba(138,224,178,.5);
+  }
+
+  #armstrong-portfolio-gallery .apg-prototype > span {
+    background:#b5a2ff;
+    box-shadow:0 0 8px rgba(181,162,255,.5);
+  }
+
+  #armstrong-portfolio-gallery .apg-image-arrow {
+    position:absolute;
+    right:10px;
+    bottom:10px;
+    display:grid;
+    place-items:center;
+    width:32px;
+    height:32px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:50%;
+    background:rgba(8,8,25,.8);
+    color:#fff;
+    font-size:20px;
+    transition:transform .3s ease,background .3s ease;
+  }
+
+  #armstrong-portfolio-gallery .apg-image:hover .apg-image-arrow {
+    transform:rotate(45deg);
+    background:#7355b8;
+  }
+
+  #armstrong-portfolio-gallery .apg-content {
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    padding:18px 10px 12px;
+  }
+
+  #armstrong-portfolio-gallery .apg-content h2 {
+    margin:0 0 9px;
+    color:#f0eaf9;
+    font-size:17px;
+    font-weight:500;
+    line-height:1.4;
+  }
+
+  #armstrong-portfolio-gallery .apg-content > p {
+    margin:0 0 19px;
+    color:#a59cb6;
+    font-size:12px;
+    line-height:1.8;
+  }
+
+  #armstrong-portfolio-gallery .apg-bottom {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:auto;
+  }
+
+  #armstrong-portfolio-gallery .apg-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+  }
+
+  #armstrong-portfolio-gallery .apg-tags span {
+    padding:4px 6px;
+    border:1px solid #2c233e;
+    border-radius:4px;
+    background:#0b0921;
+    color:#bbb1cc;
+    font-size:9px;
+    line-height:1.5;
+  }
+
+  #armstrong-portfolio-gallery .apg-button {
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    flex:1;
+    overflow:hidden;
+    min-width:120px;
+    min-height:40px;
+    padding:9px 12px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:5px;
+    background:#d85040;
+    color:#fff;
+    font-size:11px;
+    line-height:1.5;
+    text-decoration:none;
+    transition:background .25s ease,box-shadow .25s ease;
+  }
+
+  #armstrong-portfolio-gallery .apg-button::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    transform:translateX(-140%) skewX(-20deg);
+    background:linear-gradient(
+      90deg,transparent,rgba(255,255,255,.22),transparent
+    );
+    pointer-events:none;
+  }
+
+  #armstrong-portfolio-gallery .apg-button:hover {
+    background:#eb604e;
+    box-shadow:0 0 20px rgba(221,80,62,.22);
+  }
+
+  #armstrong-portfolio-gallery .apg-button:hover::before {
+    animation:apg-shine .7s ease;
+  }
+
+  #armstrong-portfolio-gallery .apg-button > [aria-hidden] {
+    font-size:17px;
+  }
+
+  #armstrong-portfolio-gallery .apg-empty {
+    padding:60px 20px;
+    border:1px solid #302440;
+    border-radius:12px;
+    background:linear-gradient(135deg,#141027,#09091c);
+    text-align:center;
+  }
+
+  #armstrong-portfolio-gallery .apg-empty > span {
+    color:#bba0f7;
+    font-size:30px;
+  }
+
+  #armstrong-portfolio-gallery .apg-empty h2 {
+    margin:16px 0 12px;
+    color:#f0eaf9;
+    font-size:24px;
+    font-weight:500;
+  }
+
+  #armstrong-portfolio-gallery .apg-empty p {
+    max-width:420px;
+    margin:0 auto;
+    color:#aaa0bc;
+    font-size:13px;
+    line-height:1.8;
+  }
+
+  #armstrong-portfolio-gallery .apg-reset {
+    margin-top:23px;
+    padding:11px 17px;
+    border:1px solid #9272c3;
+    border-radius:6px;
+    background:#302044;
+    color:#fff;
+    font-family:inherit;
+    font-size:12px;
+    cursor:pointer;
+  }
+
+  #armstrong-portfolio-gallery a:focus-visible,
+  #armstrong-portfolio-gallery button:focus-visible {
+    outline:2px solid #d8bfff;
+    outline-offset:4px;
+  }
+
+  #armstrong-portfolio-gallery .apg-sr-only {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+  }
+
+  #armstrong-portfolio-gallery .apg-reveal {
+    animation:apg-reveal .6s ease both;
+    animation-delay:var(--apg-delay,0s);
+  }
+
+  @keyframes apg-reveal {
+    from { opacity:0; translate:0 18px; }
+    to { opacity:1; translate:0 0; }
+  }
+
+  @keyframes apg-shine {
+    to { transform:translateX(140%) skewX(-20deg); }
+  }
+
+  @media(max-width:900px) {
+    #armstrong-portfolio-gallery .apg-grid {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:32px 22px;
+    }
+  }
+
+  @media(max-width:580px) {
+    #armstrong-portfolio-gallery {
+      padding:28px 20px 60px;
+    }
+
+    #armstrong-portfolio-gallery .apg-grid {
+      grid-template-columns:1fr;
+      gap:29px;
+    }
+
+    #armstrong-portfolio-gallery .apg-content {
+      padding:17px 8px 12px;
+    }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    #armstrong-portfolio-gallery *,
+    #armstrong-portfolio-gallery *::before {
+      animation:none !important;
+      transition:none !important;
+    }
+
+    #armstrong-portfolio-gallery .apg-image:hover img,
+    #armstrong-portfolio-gallery .apg-image:hover .apg-image-arrow {
+      transform:none;
+    }
+  }
+</style>
+
+<script>
+(() => {
+  const widget =
+    document.currentScript?.closest(".elementor-widget-html");
+
+  const root =
+    widget?.querySelector("#armstrong-portfolio-gallery") ||
+    document.getElementById("armstrong-portfolio-gallery");
+
+  if (!root || root.dataset.apgReady) return;
+  root.dataset.apgReady = "true";
+
+  const grid = root.querySelector(".apg-grid");
+  const empty = root.querySelector(".apg-empty");
+  const announcement = root.querySelector(".apg-announcement");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+
+  const allowedCategories = new Set([
+    "all","website-design","development","graphics","ui-ux"
+  ]);
+
+  let cards = [];
+  let entered = false;
+  let currentCategory =
+    document.getElementById("armstrong-portfolio-intro")
+      ?.dataset.activeFilter || "all";
+
+  const resetHandlers = [];
+
+  function revealVisible() {
+    if (reduced.matches || !entered) return;
+
+    cards.filter(card => !card.hidden).forEach((card,index) => {
+      card.style.setProperty(
+        "--apg-delay",
+        `${Math.min(index,5) * .07}s`
+      );
+
+      card.classList.add("apg-reveal");
+    });
+  }
+
+  function applyFilter(category,announce = true) {
+    currentCategory = allowedCategories.has(category) ? category : "all";
+    let visible = 0;
+
+    cards.forEach(card => {
+      const categories =
+        (card.dataset.categories || "").split(/\s+/);
+
+      const matches =
+        currentCategory === "all" ||
+        categories.includes(currentCategory);
+
+      card.hidden = !matches;
+      card.classList.remove("apg-reveal");
+
+      if (matches) visible++;
+    });
+
+    empty.hidden = visible !== 0;
+
+    if (announce) {
+      announcement.textContent =
+        `${visible} project${visible === 1 ? "" : "s"} shown.`;
+    }
+
+    if (!reduced.matches && entered) {
+      /* Restart the reveal after a category change. */
+      void grid.offsetWidth;
+      revealVisible();
+    }
+  }
+
+  function bindGlow(card) {
+    if (card.dataset.apgGlow) return;
+    card.dataset.apgGlow = "true";
+
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+
+    function reset() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      card.style.removeProperty("--apg-x");
+      card.style.removeProperty("--apg-y");
+    }
+
+    resetHandlers.push(reset);
+
+    card.addEventListener("pointermove",event => {
+      if (
+        reduced.matches ||
+        !fine.matches ||
+        event.pointerType === "touch"
+      ) return;
+
+      x = event.clientX;
+      y = event.clientY;
+
+      if (frame) return;
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const rect = card.getBoundingClientRect();
+
+        card.style.setProperty("--apg-x",`${x - rect.left}px`);
+        card.style.setProperty("--apg-y",`${y - rect.top}px`);
+      });
+    },{ passive:true });
+
+    card.addEventListener("pointerleave",reset);
+    card.addEventListener("pointercancel",reset);
+  }
+
+  function refresh() {
+    cards = Array.from(grid.querySelectorAll(".apg-card"));
+    cards.forEach(bindGlow);
+    applyFilter(currentCategory,false);
+  }
+
+  document.addEventListener("armstrong:portfolio-filter",event => {
+    applyFilter(event.detail?.category || "all");
+  });
+
+  root.querySelector(".apg-reset").addEventListener("click",() => {
+    const intro = document.getElementById("armstrong-portfolio-intro");
+
+    if (intro) {
+      intro.dataset.activeFilter = "all";
+
+      intro.querySelectorAll(".api-filter").forEach(button => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.filter === "all")
+        );
+      });
+    }
+
+    applyFilter("all");
+
+    /* Move focus out of the empty state before it disappears. */
+    const destination =
+      intro?.querySelector('[data-filter="all"]') ||
+      cards[0]?.querySelector("a");
+
+    destination?.focus({ preventScroll:true });
+  });
+
+  new MutationObserver(refresh).observe(grid,{ childList:true });
+
+  function resetAll() {
+    resetHandlers.forEach(reset => reset());
+  }
+
+  reduced.addEventListener("change",resetAll);
+  fine.addEventListener("change",resetAll);
+  window.addEventListener("blur",resetAll);
+
+  refresh();
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        entered = true;
+        revealVisible();
+        observer.disconnect();
+      }
+    },{ threshold:.08 });
+
+    observer.observe(root);
+  } else {
+    entered = true;
+  }
+})();
+</script>
+
+<!-- PORTFOLIO — BLOCK 3: FAQ -->
+<section id="portfolio-faq" aria-labelledby="pf-title">
+  <div class="pf-container">
+
+    <header class="pf-heading">
+      <span class="pf-label">
+        <span aria-hidden="true">★</span> FAQ
+      </span>
+
+      <h2 id="pf-title">Frequently Asked Questions</h2>
+
+      <p>
+        Learn more about my work, the services I offer, and
+        what to expect when we work together.
+      </p>
+    </header>
+
+    <div class="pf-grid">
+
+      <div class="pf-column">
+
+        <details class="pf-item">
+          <summary>
+            <span>How do I request a consultation?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              Visit my <a href="./contact.html">contact page</a>
+              and share a brief description of your project.
+              Include your goals, the services you need, and your
+              preferred timeline so we can discuss the next steps.
+            </p>
+          </div>
+        </details>
+
+        <details class="pf-item">
+          <summary>
+            <span>What types of projects do you work on?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              I work on website design and development, mobile
+              app interface design, interactive prototypes,
+              and graphic design projects.
+            </p>
+          </div>
+        </details>
+
+        <details class="pf-item">
+          <summary>
+            <span>Can I explore the projects shown here?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              Yes. Each project button opens its available
+              destination—a live website, an app listing, or
+              an interactive prototype. The project labels
+              explain what you can explore.
+            </p>
+          </div>
+        </details>
+
+        <details class="pf-item">
+          <summary>
+            <span>Do you handle both design and development?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              I offer both website design and website development.
+              My mobile app work focuses on interface design,
+              user experience, and prototyping. We will agree on
+              the deliverables your project needs before work begins.
+            </p>
+          </div>
+        </details>
+
+        <details class="pf-item">
+          <summary>
+            <span>Can you improve an existing website or design?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              Yes. Share your current website or design, along
+              with the problems you want to solve. I can review
+              it and propose improvements to its appearance,
+              structure, usability, or functionality.
+            </p>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="pf-column">
+
+        <details class="pf-item">
+          <summary>
+            <span>How much will my project cost?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              Pricing depends on the scope, complexity,
+              deliverables, and timeline. After reviewing your
+              brief, I can prepare a quote that explains the
+              proposed work and what is included.
+            </p>
+          </div>
+        </details>
+
+        <details class="pf-item">
+          <summary>
+            <span>How long does a project take?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              The timeline depends on the project’s size,
+              technical requirements, and the availability of
+              content and feedback. We will agree on a realistic
+              schedule and milestones before starting.
+            </p>
+          </div>
+        </details>
+
+        <details class="pf-item">
+          <summary>
+            <span>What should I prepare before we start?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              Prepare a brief covering your goals, target audience,
+              required features, and preferred timeline. Your logo,
+              brand guidelines, text, images, and examples of
+              designs you like will also help.
+            </p>
+          </div>
+        </details>
+
+        <details class="pf-item">
+          <summary>
+            <span>Can I review the work and request changes?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              Yes. Review stages and included revisions will be
+              agreed on before work begins. Requests that change
+              the original scope can be discussed and quoted
+              separately.
+            </p>
+          </div>
+        </details>
+
+        <details class="pf-item">
+          <summary>
+            <span>What happens after the project is completed?</span>
+            <span class="pf-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="pf-answer">
+            <p>
+              I hand over the deliverables included in our agreement.
+              Website launch assistance, guidance, maintenance,
+              and ongoing support can be arranged according to
+              your project’s needs.
+            </p>
+          </div>
+        </details>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  #portfolio-faq {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:55px 24px 90px;
+    background:#08081f;
+    color:#f7f6ff;
+    font-family:Arial,Helvetica,sans-serif;
+  }
+
+  #portfolio-faq,
+  #portfolio-faq * {
+    box-sizing:border-box;
+  }
+
+  #portfolio-faq::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    top:0;
+    left:50%;
+    width:min(780px,100%);
+    height:280px;
+    transform:translateX(-50%);
+    background:radial-gradient(
+      ellipse at top,
+      rgba(106,77,237,.09),
+      transparent 72%
+    );
+    pointer-events:none;
+  }
+
+  #portfolio-faq .pf-container {
+    width:min(1100px,100%);
+    margin-inline:auto;
+  }
+
+  #portfolio-faq .pf-heading {
+    margin-bottom:42px;
+    text-align:center;
+  }
+
+  #portfolio-faq .pf-label {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 11px;
+    border:1px solid #35305d;
+    border-radius:5px;
+    background:#0b0a24;
+    box-shadow:inset 0 0 12px rgba(105,79,255,.15);
+    font-size:11px;
+    line-height:1.4;
+  }
+
+  #portfolio-faq h2 {
+    margin:17px 0 13px;
+    color:#f7f6ff;
+    font-size:clamp(29px,3.2vw,43px);
+    font-weight:600;
+    line-height:1.2;
+    letter-spacing:-1px;
+  }
+
+  #portfolio-faq .pf-heading > p {
+    max-width:650px;
+    margin:0 auto;
+    color:#aaa7be;
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  #portfolio-faq .pf-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:20px;
+  }
+
+  #portfolio-faq .pf-column {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    min-width:0;
+  }
+
+  #portfolio-faq .pf-item {
+    --pf-x:50%;
+    --pf-y:50%;
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    margin:0;
+    border:1px solid #25213e;
+    border-radius:9px;
+    background:linear-gradient(135deg,#111027,#09091c 85%);
+    transition:border-color .3s ease,box-shadow .3s ease;
+  }
+
+  #portfolio-faq .pf-item::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    opacity:0;
+    background:radial-gradient(
+      280px circle at var(--pf-x) var(--pf-y),
+      rgba(126,94,255,.16),
+      transparent 72%
+    );
+    transition:opacity .3s ease;
+    pointer-events:none;
+  }
+
+  #portfolio-faq .pf-item::after {
+    content:"";
+    position:absolute;
+    top:20px;
+    left:0;
+    width:2px;
+    height:22px;
+    border-radius:3px;
+    background:#8065ea;
+    opacity:.6;
+    box-shadow:0 0 12px rgba(128,101,234,.5);
+    transition:height .3s ease,opacity .3s ease;
+    pointer-events:none;
+  }
+
+  #portfolio-faq .pf-item:hover,
+  #portfolio-faq .pf-item:focus-within,
+  #portfolio-faq .pf-item[open] {
+    border-color:#59457e;
+    box-shadow:0 0 23px rgba(104,73,220,.08);
+  }
+
+  #portfolio-faq .pf-item:hover::before,
+  #portfolio-faq .pf-item:focus-within::before,
+  #portfolio-faq .pf-item[open]::before {
+    opacity:1;
+  }
+
+  #portfolio-faq .pf-item[open]::after {
+    height:34px;
+    opacity:1;
+  }
+
+  #portfolio-faq summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    min-height:66px;
+    margin:0;
+    padding:17px 20px 17px 23px;
+    color:#f2effc;
+    font-size:13px;
+    font-weight:500;
+    line-height:1.6;
+    list-style:none;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  #portfolio-faq summary::-webkit-details-marker {
+    display:none;
+  }
+
+  #portfolio-faq summary::marker {
+    content:"";
+  }
+
+  #portfolio-faq summary:focus-visible {
+    outline:2px solid #b7a3ff;
+    outline-offset:-5px;
+    border-radius:8px;
+  }
+
+  #portfolio-faq .pf-toggle {
+    position:relative;
+    display:block;
+    flex:0 0 29px;
+    width:29px;
+    height:29px;
+    border:1px solid #342d4b;
+    border-radius:50%;
+    background:radial-gradient(circle at top,#2b2444,#100e26);
+    transition:
+      transform .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease;
+  }
+
+  #portfolio-faq .pf-toggle::before,
+  #portfolio-faq .pf-toggle::after {
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:11px;
+    height:1px;
+    background:#f4efff;
+    transform:translate(-50%,-50%);
+    transition:transform .3s ease,opacity .3s ease;
+  }
+
+  #portfolio-faq .pf-toggle::after {
+    transform:translate(-50%,-50%) rotate(90deg);
+  }
+
+  #portfolio-faq summary:hover .pf-toggle,
+  #portfolio-faq .pf-item[open] .pf-toggle {
+    border-color:#9c7ddd;
+    box-shadow:0 0 15px rgba(126,94,255,.22);
+  }
+
+  #portfolio-faq .pf-item[open] .pf-toggle {
+    transform:rotate(180deg);
+  }
+
+  #portfolio-faq .pf-item[open] .pf-toggle::after {
+    transform:translate(-50%,-50%) rotate(0);
+    opacity:0;
+  }
+
+  #portfolio-faq .pf-answer {
+    padding:0 23px 21px;
+  }
+
+  #portfolio-faq .pf-answer p {
+    margin:0;
+    padding-top:14px;
+    border-top:1px solid rgba(170,150,220,.12);
+    color:#aaa7be;
+    font-size:13px;
+    line-height:1.85;
+  }
+
+  #portfolio-faq .pf-answer a {
+    color:#c3b2ff;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+
+  #portfolio-faq .pf-answer a:hover {
+    color:#fff;
+  }
+
+  #portfolio-faq .pf-answer a:focus-visible {
+    outline:2px solid #b7a3ff;
+    outline-offset:3px;
+  }
+
+  #portfolio-faq .pf-item[open] .pf-answer {
+    animation:pf-answer-in .3s ease both;
+  }
+
+  #portfolio-faq.pf-enter .pf-heading {
+    animation:pf-reveal .65s ease both;
+  }
+
+  #portfolio-faq.pf-enter .pf-column {
+    animation:pf-reveal .7s ease .1s both;
+  }
+
+  #portfolio-faq.pf-enter .pf-column:nth-child(2) {
+    animation-delay:.2s;
+  }
+
+  @keyframes pf-answer-in {
+    from { opacity:0; transform:translateY(-5px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  @keyframes pf-reveal {
+    from { opacity:0; translate:0 20px; }
+    to { opacity:1; translate:0 0; }
+  }
+
+  @media(max-width:767px) {
+    #portfolio-faq {
+      padding:45px 20px 65px;
+    }
+
+    #portfolio-faq .pf-heading {
+      margin-bottom:30px;
+    }
+
+    #portfolio-faq .pf-heading > p {
+      font-size:13px;
+    }
+
+    #portfolio-faq .pf-grid {
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    #portfolio-faq summary {
+      gap:14px;
+      padding:16px 16px 16px 20px;
+    }
+
+    #portfolio-faq .pf-answer {
+      padding:0 20px 20px;
+    }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    #portfolio-faq *,
+    #portfolio-faq *::before,
+    #portfolio-faq *::after {
+      animation:none !important;
+      transition:none !important;
+    }
+  }
+</style>
+
+<script>
+(() => {
+  const widget =
+    document.currentScript?.closest(".elementor-widget-html");
+
+  const root =
+    widget?.querySelector("#portfolio-faq") ||
+    document.getElementById("portfolio-faq");
+
+  if (!root || root.dataset.pfReady) return;
+  root.dataset.pfReady = "true";
+
+  const items = Array.from(root.querySelectorAll(".pf-item"));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const resets = [];
+
+  items.forEach(item => {
+    /*
+      Close other answers when a new answer is opened.
+      Native details/summary also works without JavaScript.
+    */
+    item.addEventListener("toggle",() => {
+      if (!item.open) return;
+
+      items.forEach(other => {
+        if (other !== item && other.open) other.open = false;
+      });
+    });
+
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    function reset() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      item.style.removeProperty("--pf-x");
+      item.style.removeProperty("--pf-y");
+    }
+
+    resets.push(reset);
+
+    item.addEventListener("pointermove",event => {
+      if (
+        reduced.matches ||
+        !fine.matches ||
+        event.pointerType === "touch"
+      ) return;
+
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+
+      if (frame) return;
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const rect = item.getBoundingClientRect();
+
+        item.style.setProperty(
+          "--pf-x",
+          `${pointerX - rect.left}px`
+        );
+
+        item.style.setProperty(
+          "--pf-y",
+          `${pointerY - rect.top}px`
+        );
+      });
+    },{ passive:true });
+
+    item.addEventListener("pointerleave",reset);
+    item.addEventListener("pointercancel",reset);
+  });
+
+  function resetAll() {
+    resets.forEach(reset => reset());
+  }
+
+  reduced.addEventListener("change",resetAll);
+  fine.addEventListener("change",resetAll);
+  window.addEventListener("blur",resetAll);
+
+  if (!reduced.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        root.classList.add("pf-enter");
+        observer.disconnect();
+      }
+    },{ threshold:.1 });
+
+    observer.observe(root);
+  }
+})();
+</script>
+
+<!-- BLOCK 8 — INTERACTIVE LET’S WORK TOGETHER -->
+<section id="armstrong-connect" aria-labelledby="ac-title">
+  <div class="ac-background" aria-hidden="true">
+    <div class="ac-dots ac-left"></div>
+    <div class="ac-dots ac-right"></div>
+    <div class="ac-stars"></div>
+  </div>
+
+  <div class="ac-glow" aria-hidden="true"></div>
+
+  <div class="ac-container">
+    <div class="ac-socials" aria-label="Social profiles">
+      <a class="ac-social" data-profile="x" aria-label="X" style="--delay:0s" href="https://x.com/stev_armstrong" target="_blank" rel="noopener noreferrer">
+        <span class="ac-magnet">
+          <span class="ac-ring">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48cGF0aCBkPSJNMzU3LjIgNDhMNDI3LjggNDggMjczLjYgMjI0LjIgNDU1IDQ2NCAzMTMgNDY0IDIwMS43IDMxOC42IDc0LjUgNDY0IDMuOCA0NjQgMTY4LjcgMjc1LjUtNS4yIDQ4IDE0MC40IDQ4IDI0MC45IDE4MC45IDM1Ny4yIDQ4ek0zMzIuNCA0MjEuOGwzOS4xIDAtMjUyLjQtMzMzLjgtNDIgMCAyNTUuMyAzMzMuOHoiLz48L3N2Zz4="
+                 alt="" width="23" height="23">
+          </span>
+        </span>
+      </a>
+
+      <a class="ac-social" data-profile="github" aria-label="GitHub" style="--delay:-.7s" href="https://github.com/Stev-Armstrong" target="_blank" rel="noopener noreferrer">
+        <span class="ac-magnet">
+          <span class="ac-ring">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjE2LjUgMzYyLjVjLTY2LTgtMTEyLjUtNTUuNS0xMTIuNS0xMTcgMC0yNSA5LTUyIDI0LTcwLTYuNS0xNi41LTUuNS01MS41IDItNjYgMjAtMi41IDQ3IDggNjMgMjIuNSAxOS02IDM5LTkgNjMuNS05czQ0LjUgMyA2Mi41IDguNWMxNS41LTE0IDQzLTI0LjUgNjMtMjIgNyAxMy41IDggNDguNSAxLjUgNjUuNSAxNiAxOSAyNC41IDQ0LjUgMjQuNSA3MC41IDAgNjEuNS00Ni41IDEwOC0xMTMuNSAxMTYuNSAxNyAxMSAyOC41IDM1IDI4LjUgNjIuNWwwIDUyQzMyMyA0OTEuNSAzMzUuNSA1MDAgMzUwLjUgNDk0IDQ0MSA0NTkuNSA1MTIgMzY5IDUxMiAyNTcgNTEyIDExNS41IDM5NyAwIDI1NS41IDBTMCAxMTUuNSAwIDI1N2MwIDExMSA3MC41IDIwMyAxNjUuNSAyMzcuNSAxMy41IDUgMjYuNS00IDI2LjUtMTcuNWwwLTQwYy03IDMtMTYgNS0yNCA1LTMzIDAtNTIuNS0xOC02Ni41LTUxLjUtNS41LTEzLjUtMTEuNS0yMS41LTIzLTIzLTYtLjUtOC0zLTgtNiAwLTYgMTAtMTAuNSAyMC0xMC41IDE0LjUgMCAyNyA5IDQwIDI3LjUgMTAgMTQuNSAyMC41IDIxIDMzIDIxczIwLjUtNC41IDMyLTE2YzguNS04LjUgMTUtMTYgMjEtMjF6Ii8+PC9zdmc+"
+                 alt="" width="23" height="23">
+          </span>
+        </span>
+      </a>
+
+      <a class="ac-social" data-profile="linkedin" aria-label="LinkedIn" style="--delay:-1.4s" href="https://www.linkedin.com/in/mirune-menemiofoh-3101661b4/" target="_blank" rel="noopener noreferrer">
+        <span class="ac-magnet">
+          <span class="ac-ring">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48cGF0aCBkPSJNNDE2IDMyTDMxLjkgMzJDMTQuMyAzMiAwIDQ2LjUgMCA2NC4zTDAgNDQ3LjdDMCA0NjUuNSAxNC4zIDQ4MCAzMS45IDQ4MEw0MTYgNDgwYzE3LjYgMCAzMi0xNC41IDMyLTMyLjNsMC0zODMuNEM0NDggNDYuNSA0MzMuNiAzMiA0MTYgMzJ6TTEzNS40IDQxNmwtNjYuNCAwIDAtMjEzLjggNjYuNSAwIDAgMjEzLjgtLjEgMHpNMTAyLjIgOTZhMzguNSAzOC41IDAgMSAxIDAgNzcgMzguNSAzOC41IDAgMSAxIDAtNzd6TTM4NC4zIDQxNmwtNjYuNCAwIDAtMTA0YzAtMjQuOC0uNS01Ni43LTM0LjUtNTYuNy0zNC42IDAtMzkuOSAyNy0zOS45IDU0LjlsMCAxMDUuOC02Ni40IDAgMC0yMTMuOCA2My43IDAgMCAyOS4yIC45IDBjOC45LTE2LjggMzAuNi0zNC41IDYyLjktMzQuNSA2Ny4yIDAgNzkuNyA0NC4zIDc5LjcgMTAxLjlsMCAxMTcuMnoiLz48L3N2Zz4="
+                 alt="" width="23" height="23">
+          </span>
+        </span>
+      </a>
+
+      <a class="ac-social" data-profile="facebook" aria-label="Facebook" style="--delay:-2.1s" href="https://www.facebook.com/stephen.armstrong.35292" target="_blank" rel="noopener noreferrer">
+        <span class="ac-magnet">
+          <span class="ac-ring">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTQgMjJ2LTloM2wuNS00SDE0VjdjMC0xLjIuNC0yIDItMmgyVjEuNEMxNy40IDEuMiAxNi4yIDEgMTUgMWMtMyAwLTUgMS44LTUgNXYzSDd2NGgzdjl6Ii8+PC9zdmc+" alt="" width="23" height="23">
+          </span>
+        </span>
+      </a>
+
+      <a class="ac-social" data-profile="behance" aria-label="Behance" style="--delay:-2.8s" href="https://www.behance.net/mirunemenemio" target="_blank" rel="noopener noreferrer">
+        <span class="ac-magnet">
+          <span class="ac-ring">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMSA0aDhjNCAwIDYgMiA2IDUgMCAyLTEgMy0yIDMgMiAxIDMgMiAzIDUgMCAzLTMgNS03IDVIMVY0em00IDR2M2g0YzEgMCAyLTEgMi0ycy0xLTEtMi0xSDV6bTAgN3YzaDRjMiAwIDMgMCAzLTFzLTEtMi0zLTJINXpNMjAgNGg5djJoLTlWNHptMTEgMTJIMjFjMCAyIDEgMyAzIDMgMSAwIDItMSAzLTJoNGMtMSA0LTMgNS03IDUtNSAwLTctMy03LTdzMy03IDctN2M1IDAgNyAzIDcgOHptLTEwLTNoNmMwLTItMS0yLTMtMnMtMiAwLTMgMnoiLz48L3N2Zz4=" alt="" width="23" height="23">
+          </span>
+        </span>
+      </a>
+    </div>
+
+    <div class="ac-copy">
+      <h2 id="ac-title">Let’s Work Together</h2>
+
+      <p>
+        Ready to start your graphic design, web design, or product
+        design project? Have a question? Let’s connect, explore your
+        ideas, and bring them to life. Get in touch to discuss your
+        project and request a complimentary consultation.
+      </p>
+
+      <div class="ac-button-wrap">
+        <a class="ac-contact" href="./contact.html">
+          <span>Contact Me</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #armstrong-connect {
+    --mx: 50%;
+    --my: 40%;
+    --px: 0px;
+    --py: 0px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 76px 24px 82px;
+    border-top: 1px solid rgba(158, 138, 255, .16);
+    border-bottom: 1px solid rgba(158, 138, 255, .08);
+    background:
+      radial-gradient(ellipse at 50% -20%,
+        #6250ed 0%, #342780 35%, rgba(24, 20, 67, .8) 62%, transparent 85%),
+      #08081f;
+    color: #f7f6ff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  #armstrong-connect,
+  #armstrong-connect * {
+    box-sizing: border-box;
+  }
+
+  #armstrong-connect .ac-container {
+    position: relative;
+    z-index: 2;
+    width: min(1100px, 100%);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* Background moves independently of the content. */
+  #armstrong-connect .ac-background {
+    position: absolute;
+    z-index: 0;
+    inset: -15px;
+    transform: translate(var(--px), var(--py));
+    transition: transform .55s cubic-bezier(.2, .7, .3, 1);
+    pointer-events: none;
+  }
+
+  #armstrong-connect .ac-dots {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(100px, 18vw, 245px);
+    opacity: .55;
+    background-image: radial-gradient(
+      circle, rgba(178, 162, 239, .26) 0 9px, transparent 10px
+    );
+    background-size: 36px 36px;
+  }
+
+  #armstrong-connect .ac-left {
+    left: 0;
+    -webkit-mask-image: linear-gradient(to right, #000, transparent);
+    mask-image: linear-gradient(to right, #000, transparent);
+  }
+
+  #armstrong-connect .ac-right {
+    right: 0;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent);
+    mask-image: linear-gradient(to left, #000, transparent);
+  }
+
+  #armstrong-connect .ac-stars {
+    position: absolute;
+    inset: 0;
+  }
+
+  #armstrong-connect .ac-star {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: #e1dcff;
+    opacity: .25;
+    animation: ac-twinkle var(--duration) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+  }
+
+  #armstrong-connect .ac-glow {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(
+      350px circle at var(--mx) var(--my),
+      rgba(172, 139, 255, .22), transparent 72%
+    );
+    transition: opacity .45s ease;
+    pointer-events: none;
+  }
+
+  #armstrong-connect.ac-active .ac-glow {
+    opacity: 1;
+  }
+
+  /* Double-ring social icons */
+  #armstrong-connect .ac-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 0 0 36px;
+  }
+
+  #armstrong-connect .ac-social {
+    display: block;
+    flex: 0 0 62px;
+    width: 62px;
+    height: 62px;
+    color: #fff;
+    text-decoration: none;
+    animation: ac-float 5s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+
+  #armstrong-connect .ac-social[href] {
+    cursor: pointer;
+  }
+
+  #armstrong-connect .ac-magnet {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    border: 1px solid rgba(192, 175, 255, .25);
+    border-radius: 50%;
+    background: rgba(143, 118, 255, .055);
+    transform: translate(var(--sx, 0px), var(--sy, 0px));
+    transition:
+      transform .35s cubic-bezier(.2, .8, .3, 1),
+      border-color .3s ease,
+      background .3s ease,
+      box-shadow .3s ease;
+  }
+
+  #armstrong-connect .ac-ring {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(192, 175, 255, .18);
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(169, 145, 255, .12), rgba(25, 19, 74, .08));
+    transition: transform .3s ease;
+  }
+
+  #armstrong-connect .ac-social img {
+    display: block;
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  #armstrong-connect .ac-social:hover .ac-magnet,
+  #armstrong-connect .ac-social:focus-visible .ac-magnet {
+    border-color: rgba(225, 213, 255, .8);
+    background: rgba(151, 121, 255, .2);
+    box-shadow:
+      0 0 26px rgba(153, 115, 255, .35),
+      inset 0 0 16px rgba(183, 160, 255, .12);
+  }
+
+  #armstrong-connect .ac-social:hover .ac-ring {
+    transform: scale(1.08) rotate(-6deg);
+  }
+
+  #armstrong-connect h2 {
+    margin: 0 0 24px;
+    color: #f7f6ff;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -1.2px;
+    background: linear-gradient(180deg, #fff 20%, #f0ecff 52%, #a49bc4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #armstrong-connect .ac-copy > p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #b8b1cc;
+    font-size: 16px;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  #armstrong-connect .ac-button-wrap {
+    margin-top: 39px;
+  }
+
+  #armstrong-connect .ac-contact {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 51px;
+    padding: 12px 23px;
+    border: 2px solid #f4f0ff;
+    border-radius: 8px;
+    background: rgba(8, 8, 31, .12);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    transform: translate(var(--bx, 0px), var(--by, 0px));
+    transition:
+      transform .35s cubic-bezier(.2, .8, .3, 1),
+      background .3s ease,
+      box-shadow .3s ease;
+  }
+
+  #armstrong-connect .ac-contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-140%) skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .24), transparent);
+    pointer-events: none;
+  }
+
+  #armstrong-connect .ac-contact:hover,
+  #armstrong-connect .ac-contact:focus-visible {
+    background: rgba(126, 94, 230, .24);
+    box-shadow:
+      0 0 30px rgba(156, 121, 255, .35),
+      inset 0 0 16px rgba(156, 121, 255, .12);
+  }
+
+  #armstrong-connect .ac-contact:hover::before {
+    animation: ac-shine .75s ease;
+  }
+
+  #armstrong-connect a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+    border-radius: 8px;
+  }
+
+  #armstrong-connect .ac-social:focus-visible {
+    border-radius: 50%;
+  }
+
+  #armstrong-connect.ac-enter .ac-socials {
+    animation: ac-reveal .7s ease both;
+  }
+
+  #armstrong-connect.ac-enter .ac-copy {
+    animation: ac-reveal .8s ease both;
+    animation-delay: .12s;
+  }
+
+  #armstrong-connect.ac-paused .ac-star,
+  #armstrong-connect.ac-paused .ac-social {
+    animation-play-state: paused;
+  }
+
+  @keyframes ac-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  @keyframes ac-twinkle {
+    from { opacity: .12; }
+    to { opacity: .65; }
+  }
+
+  @keyframes ac-shine {
+    to { transform: translateX(140%) skewX(-20deg); }
+  }
+
+  @keyframes ac-reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 767px) {
+    #armstrong-connect {
+      padding: 62px 20px 68px;
+    }
+
+    #armstrong-connect .ac-socials {
+      gap: 12px;
+      margin-bottom: 29px;
+    }
+
+    #armstrong-connect .ac-social {
+      flex-basis: 49px;
+      width: 49px;
+      height: 49px;
+    }
+
+    #armstrong-connect .ac-magnet {
+      padding: 6px;
+    }
+
+    #armstrong-connect .ac-social img {
+      width: 19px;
+      height: 19px;
+    }
+
+    #armstrong-connect h2 {
+      margin-bottom: 19px;
+      letter-spacing: -.8px;
+    }
+
+    #armstrong-connect .ac-copy > p {
+      max-width: 540px;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    #armstrong-connect .ac-button-wrap {
+      margin-top: 29px;
+    }
+
+    #armstrong-connect .ac-contact {
+      min-height: 48px;
+      font-size: 14px;
+    }
+
+    #armstrong-connect .ac-dots {
+      opacity: .35;
+      background-size: 30px 30px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    #armstrong-connect .ac-socials { gap: 8px; }
+
+    #armstrong-connect .ac-social {
+      flex-basis: 44px;
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #armstrong-connect *,
+    #armstrong-connect *::before {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    #armstrong-connect .ac-background,
+    #armstrong-connect .ac-magnet,
+    #armstrong-connect .ac-contact,
+    #armstrong-connect .ac-ring {
+      transform: none !important;
+    }
+
+    #armstrong-connect .ac-glow {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    #armstrong-connect h2 {
+      background: none;
+      -webkit-text-fill-color: CanvasText;
+    }
+  }
+</style>
+
+<script>
+(() => {
+  const script = document.currentScript;
+  const widget = script && script.closest(".elementor-widget-html");
+
+  const root =
+    (widget && widget.querySelector("#armstrong-connect")) ||
+    document.getElementById("armstrong-connect");
+
+  if (!root || root.dataset.acReady === "true") return;
+  root.dataset.acReady = "true";
+
+  // Add your profile URLs here to make the icons clickable.
+  const profiles = {"x": "https://x.com/stev_armstrong", "linkedin": "https://www.linkedin.com/in/mirune-menemiofoh-3101661b4/", "facebook": "https://www.facebook.com/stephen.armstrong.35292", "github": "https://github.com/Stev-Armstrong", "behance": "https://www.behance.net/mirunemenemio"};
+
+  root.querySelectorAll("[data-profile]").forEach(link => {
+    const url = (profiles[link.dataset.profile] || "").trim();
+
+    if (/^https?:\/\//i.test(url)) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute(
+        "aria-label",
+        `${link.getAttribute("aria-label")} profile, opens in a new tab`
+      );
+    } else {
+      link.setAttribute("role", "img");
+    }
+  });
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const stars = root.querySelector(".ac-stars");
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < 68; i++) {
+    const star = document.createElement("span");
+    star.className = "ac-star";
+    star.style.left = `${(i * 37.73 + 7) % 100}%`;
+    star.style.top = `${(i * 23.37 + 12) % 100}%`;
+    star.style.setProperty("--size", i % 7 === 0 ? "3px" : "2px");
+    star.style.setProperty("--duration", `${3 + i % 5}s`);
+    star.style.setProperty("--delay", `${-(i % 9)}s`);
+    fragment.appendChild(star);
+  }
+
+  stars.appendChild(fragment);
+
+  const magneticItems = [
+    ...Array.from(root.querySelectorAll(".ac-social")).map(element => ({
+      element,
+      target: element.querySelector(".ac-magnet"),
+      xVariable: "--sx",
+      yVariable: "--sy",
+      strength: 9,
+      radius: 65
+    })),
+    {
+      element: root.querySelector(".ac-contact"),
+      target: root.querySelector(".ac-contact"),
+      xVariable: "--bx",
+      yVariable: "--by",
+      strength: 7,
+      radius: 60
+    }
+  ];
+
+  let frame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  function resetInteractions() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+
+    root.classList.remove("ac-active");
+    root.style.setProperty("--px", "0px");
+    root.style.setProperty("--py", "0px");
+
+    magneticItems.forEach(item => {
+      item.target.style.setProperty(item.xVariable, "0px");
+      item.target.style.setProperty(item.yVariable, "0px");
+    });
+  }
+
+  function updatePointer() {
+    frame = 0;
+
+    if (reduced.matches || !fine.matches) return;
+
+    const rect = root.getBoundingClientRect();
+    const x = pointerX - rect.left;
+    const y = pointerY - rect.top;
+
+    root.style.setProperty("--mx", `${x}px`);
+    root.style.setProperty("--my", `${y}px`);
+
+    const nx = Math.max(-1, Math.min(1, x / rect.width * 2 - 1));
+    const ny = Math.max(-1, Math.min(1, y / rect.height * 2 - 1));
+
+    root.style.setProperty("--px", `${-nx * 9}px`);
+    root.style.setProperty("--py", `${-ny * 7}px`);
+    root.classList.add("ac-active");
+
+    magneticItems.forEach(item => {
+      const bounds = item.element.getBoundingClientRect();
+      const dx = pointerX - (bounds.left + bounds.width / 2);
+      const dy = pointerY - (bounds.top + bounds.height / 2);
+
+      const near =
+        Math.abs(dx) < bounds.width / 2 + item.radius &&
+        Math.abs(dy) < bounds.height / 2 + item.radius;
+
+      const strengthX = Math.max(
+        -1, Math.min(1, dx / (bounds.width / 2 + item.radius))
+      );
+
+      const strengthY = Math.max(
+        -1, Math.min(1, dy / (bounds.height / 2 + item.radius))
+      );
+
+      item.target.style.setProperty(
+        item.xVariable,
+        `${near ? strengthX * item.strength : 0}px`
+      );
+
+      item.target.style.setProperty(
+        item.yVariable,
+        `${near ? strengthY * item.strength : 0}px`
+      );
+    });
+  }
+
+  root.addEventListener("pointermove", event => {
+    if (!fine.matches || reduced.matches || event.pointerType === "touch") {
+      return;
+    }
+
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+
+    if (!frame) frame = requestAnimationFrame(updatePointer);
+  }, { passive: true });
+
+  root.addEventListener("pointerleave", resetInteractions);
+  root.addEventListener("pointercancel", resetInteractions);
+  window.addEventListener("blur", resetInteractions);
+
+  reduced.addEventListener("change", resetInteractions);
+  fine.addEventListener("change", resetInteractions);
+
+  // Reveal the section and pause continuous animation when it leaves view.
+  if ("IntersectionObserver" in window) {
+    let entered = false;
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        root.classList.toggle("ac-paused", !entry.isIntersecting);
+
+        if (!entry.isIntersecting) resetInteractions();
+
+        if (entry.isIntersecting && !entered) {
+          if (!reduced.matches) root.classList.add("ac-enter");
+          entered = true;
+        }
+      });
+    }, { threshold: .1 });
+
+    observer.observe(root);
+  }
+})();
+</script>
+</main>
+<!-- ARMSTRONG CONCEPT — SHARED SITE FOOTER -->
+<footer id="armstrong-site-footer">
+  <div class="arm-footer-divider">
+    <a class="arm-footer-logo" href="./index.html" aria-label="Armstrong Concept home">
+      <span class="arm-footer-logo-crop"><img src="./assets/shared/095a428cd0502812.webp" alt="" loading="lazy" decoding="async"></span>
+    </a>
+  </div>
+  <div class="arm-footer-bottom">
+    <nav class="arm-footer-legal" aria-label="Legal">
+      <a href="./privacypolicy.html">Privacy Policy</a>
+      <span class="arm-footer-separator" aria-hidden="true">|</span>
+      <a href="./terms%26conditions.html">Terms &amp; Conditions</a>
+    </nav>
+    <nav class="arm-footer-nav" aria-label="Footer navigation">
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./portfolio.html" aria-current="page">Portfolio</a>
+      <a href="./service.html">Services</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+    <p class="arm-footer-copyright">&copy; <span class="arm-footer-year">2026</span> Armstrong Concept. All rights reserved.</p>
+  </div>
+</footer>
+<style>
+  #armstrong-site-footer {
+    --arm-footer-mark-size: 62px;
+    --arm-footer-logo-scale: 550%;
+    position: relative;
+    isolation: isolate;
+    padding: clamp(112px, 17vw, 260px) 0 0;
+    background: #08081f;
+    color: #f7f6ff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #armstrong-site-footer, #armstrong-site-footer * { box-sizing: border-box; }
+  #armstrong-site-footer .arm-footer-divider {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(162,140,220,.16) 23%, rgba(179,156,245,.33) 50%, rgba(162,140,220,.16) 77%, transparent);
+  }
+  #armstrong-site-footer .arm-footer-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: var(--arm-footer-mark-size);
+    height: var(--arm-footer-mark-size);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #armstrong-site-footer .arm-footer-logo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -76px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(106,83,255,.37), rgba(91,62,231,.15) 32%, transparent 70%);
+    pointer-events: none;
+    transition: scale .3s ease;
+  }
+  #armstrong-site-footer .arm-footer-logo-crop {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 50%;
+    transition: transform .3s ease;
+  }
+  #armstrong-site-footer .arm-footer-logo img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: var(--arm-footer-logo-scale);
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+  #armstrong-site-footer .arm-footer-logo:hover .arm-footer-logo-crop { transform: translateY(-3px) scale(1.06); }
+  #armstrong-site-footer .arm-footer-logo:hover::before { scale: 1.14; }
+  #armstrong-site-footer .arm-footer-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+    width: min(1240px, 100%);
+    margin-inline: auto;
+    padding: 66px 24px 42px;
+  }
+  #armstrong-site-footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+  #armstrong-site-footer .arm-footer-nav { justify-content: center; }
+  #armstrong-site-footer nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: #f7f6ff;
+    font-size: 12px;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+  #armstrong-site-footer .arm-footer-legal a,
+  #armstrong-site-footer .arm-footer-copyright { color: #bbb3ca; font-size: 11px; line-height: 1.6; }
+  #armstrong-site-footer .arm-footer-separator { color: #776b91; font-size: 11px; }
+  #armstrong-site-footer nav a:hover, #armstrong-site-footer nav a[aria-current="page"] { color: #c6adff; }
+  #armstrong-site-footer a:focus-visible { outline: 2px solid #d9c4ff; outline-offset: 4px; }
+  #armstrong-site-footer .arm-footer-copyright { margin: 0; text-align: right; }
+  @media (max-width: 900px) {
+    #armstrong-site-footer .arm-footer-bottom {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 10px;
+      padding: 57px 20px 34px;
+    }
+    #armstrong-site-footer .arm-footer-nav { grid-row: 1; }
+    #armstrong-site-footer .arm-footer-legal { justify-content: center; }
+    #armstrong-site-footer .arm-footer-copyright { text-align: center; }
+  }
+  @media (max-width: 480px) {
+    #armstrong-site-footer { --arm-footer-mark-size: 54px; padding-top: 106px; }
+    #armstrong-site-footer .arm-footer-nav { column-gap: 12px; }
+    #armstrong-site-footer nav a { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #armstrong-site-footer *, #armstrong-site-footer *::before { transition: none !important; }
+    #armstrong-site-footer .arm-footer-logo:hover .arm-footer-logo-crop { transform: none; }
+    #armstrong-site-footer .arm-footer-logo:hover::before { scale: 1; }
+  }
+</style>
+<script>
+  document.querySelector('#armstrong-site-footer .arm-footer-year').textContent = new Date().getFullYear();
+</script>
+<style>
+#armstrong-portfolio-gallery .apg-design-card .apg-image img { object-fit: contain; }
+#apg-viewer { box-sizing: border-box; width: min(1100px, 94vw); max-height: 94dvh; padding: 14px; border: 1px solid #7868a4; border-radius: 16px; color: white; background: #181329; }
+#apg-viewer::backdrop { background: #080610e8; }
+#apg-viewer header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+#apg-viewer button { min-height: 44px; padding: 0 12px; cursor: pointer; }
+#apg-viewer img { display: block; width: 100%; max-height: 76dvh; object-fit: contain; }
+</style>
+<dialog id="apg-viewer" aria-labelledby="apg-viewer-title">
+  <header><strong id="apg-viewer-title"></strong><form method="dialog"><button autofocus>Close</button></form></header>
+  <img alt="">
+</dialog>
+<script>
+(() => {
+  const viewer = document.querySelector("#apg-viewer");
+  if (typeof viewer.showModal !== "function") return;
+  const full = viewer.querySelector("img");
+  const title = viewer.querySelector("strong");
+  document.querySelectorAll(".apg-card .apg-image").forEach(link => {
+    const preview = link.querySelector("img");
+    const heading = link.closest(".apg-card").querySelector("h2");
+    link.setAttribute("aria-label", "Enlarge " + heading.textContent);
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      title.textContent = heading.textContent;
+      full.alt = preview.alt;
+      full.src = preview.currentSrc || preview.src;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) {
+      const box = viewer.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+    }
+  });
+  viewer.addEventListener("close", () => full.removeAttribute("src"));
+})();
+</script>
+</body>
+</html>

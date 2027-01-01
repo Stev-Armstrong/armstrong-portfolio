@@ -1,0 +1,30 @@
+
+/* Scoped additions only: original site theme, animations and layout are untouched. */
+.ac-case-link{display:inline-flex;align-items:center;gap:.4rem;color:#e3d4ff!important;font-weight:700;font-size:.9rem;text-decoration:underline;text-underline-offset:4px;line-height:1.4;padding:.35rem 0}
+.ac-case-link:focus-visible{outline:2px solid #dfd2ff;outline-offset:4px}
+.ac-career,.ac-case-study,.ac-recruiter-strip{font-family:Arial,Helvetica,sans-serif;color:#f7f4ff;background:#110d2b;box-sizing:border-box}
+.ac-career-inner,.ac-case-inner{max-width:1120px;width:calc(100% - 40px);margin:0 auto;padding:clamp(36px,6vw,72px) 0}
+.ac-career h2,.ac-case-study h2,.ac-recruiter-strip h2{color:#fff4eb;font-size:clamp(1.5rem,3vw,2.3rem);margin:0 0 12px;font-weight:700;line-height:1.2}
+.ac-career-lead,.ac-career p,.ac-case-study p,.ac-recruiter-strip p{font-size:1rem;color:#d9d2e8;line-height:1.65}
+.ac-career-grid,.ac-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
+.ac-career-grid article,.ac-case-grid article{background:radial-gradient(ellipse at top left,#33264f,#191431 75%);border:1px solid #c4aaff32;border-radius:18px;padding:clamp(18px,3vw,32px);min-width:0}
+.ac-career-grid h3{font-size:1.22rem;margin:0 0 10px;color:#fff4eb}.ac-career-grid p{margin:7px 0}
+.ac-case-visual{margin:20px 0 32px;padding:clamp(12px,2vw,24px);border:1px solid #c4aaff40;border-radius:20px;background:#1a1430;text-align:center}
+.ac-case-visual img,.ac-case-visual video{display:block;max-width:100%;max-height:740px;width:auto;height:auto;margin:auto;object-fit:contain;border-radius:10px}
+.ac-case-visual figcaption{color:#d9d2e8;font-size:.9rem;line-height:1.5;margin-top:15px}
+.ac-case-scope{font-weight:700;color:#dfd2ff!important}.ac-case-grid h2{font-size:1.45rem}
+.ac-recruiter-strip{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(24px,5vw,56px) max(20px,calc((100vw - 1120px)/2));border-block:1px solid #c4aaff32}
+.ac-recruiter-strip h2{font-size:clamp(1.25rem,2.6vw,1.9rem)}.ac-recruiter-strip p{margin:0}
+.ac-enquiry-paths{max-width:1050px;margin:0 auto 24px;padding:0 20px}.ac-enquiry-paths .ac-actions{justify-content:center}
+@media(max-width:700px){.ac-career-grid,.ac-case-grid{grid-template-columns:minmax(0,1fr)}.ac-recruiter-strip{flex-direction:column;align-items:flex-start}.ac-case-visual{margin-inline:0}.ac-case-visual video{width:100%}.ac-enquiry-paths .ac-actions{flex-direction:column}}
+
+/* Distinguish the selected enquiry route, including on narrow screens. */
+.ac-enquiry-paths .ac-actions a:first-child{background:#171335;color:#fff}
+.ac-enquiry-paths .ac-actions a[aria-current="page"]{background:#ded2ff;color:#1d103d}
+
+/* Recruitment email panel: independent of mail-client registration. */
+.ac-email-panel{margin:18px auto 0;padding:clamp(18px,4vw,28px);max-width:680px;box-sizing:border-box;border:1px solid #c4aaff48;border-radius:16px;background:#191431;color:#f7f4ff;font-family:Arial,Helvetica,sans-serif;text-align:center;scroll-margin:20px}
+.ac-email-panel[hidden]{display:none!important}.ac-email-panel h2{font-size:1.35rem;margin:0 0 10px;color:#fff4eb}.ac-email-panel p{line-height:1.5;color:#d9d2e8;margin:10px 0}.ac-email-address a{color:#dfd2ff;font-weight:700;overflow-wrap:anywhere}
+.ac-email-options button{font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1rem;border:1px solid #8072a7;border-radius:10px;background:#171335;color:#fff;cursor:pointer}.ac-email-options button:hover{border-color:white}.ac-email-options button:focus-visible,.ac-email-panel:focus-visible{outline:2px solid white;outline-offset:3px}
+.ac-enquiry-paths .ac-email-options a:first-child,.ac-enquiry-paths #ac-email-toggle[aria-expanded="true"]{background:#ded2ff;color:#1d103d}.ac-email-panel #ac-email-status:empty{display:none}
+@media(max-width:700px){.ac-email-panel .ac-email-options{display:grid;grid-template-columns:minmax(0,1fr)}.ac-email-panel .ac-email-options>*{box-sizing:border-box;width:100%}}
